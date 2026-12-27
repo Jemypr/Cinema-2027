@@ -12,6 +12,19 @@ MODEL = "gemini-flash-lite-latest"  # اسم متحرك يشير لأحدث Flas
 GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 LISTS = ["https://asianfilmfestivals.com/call-for-entries/"]  # صفحات تجمع الفرص المفتوحة
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FIELD_VERIFICATION_FIELDS = [
+    "opportunityStatus", "deadline", "opens", "deadlineType", "entryFee", "awardOrFunding",
+    "eligibility", "requirements", "location", "categories", "isFree",
+    "half", "stages",
+]
+
+
+def unverified_field_metadata():
+    return {
+        field: {"status": "unverified", "sourceUrl": None, "verifiedAt": None}
+        for field in FIELD_VERIFICATION_FIELDS
+    }
+
 FIELDS = ["id", "type", "title", "deadline", "deadlineLabel", "location", "entryFee",
           "awardOrFunding", "categories", "eligibility", "url"]
 
@@ -110,6 +123,9 @@ def merge(items, reply, today, check=alive):
                 deadlineLabel="الموعد غير مؤكد — مراجعة مطلوبة",
                 opens=None,
                 status="under_review",
+                opportunityStatus="unknown",
+                verificationStatus="unverified",
+                fieldVerification=unverified_field_metadata(),
                 deadlineType="unknown",
                 lastVerified=None,
                 verificationSource=None,
@@ -130,6 +146,9 @@ def merge(items, reply, today, check=alive):
         item = {f: n[f] for f in FIELDS}
         item.update(
             status="under_review",
+            opportunityStatus="unknown",
+            verificationStatus="unverified",
+            fieldVerification=unverified_field_metadata(),
             deadline=None,
             opens=None,
             deadlineLabel="الموعد غير مؤكد — مراجعة مطلوبة",
