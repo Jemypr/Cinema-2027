@@ -36,6 +36,7 @@ class DataIntegrityTests(unittest.TestCase):
         expected = {
             "maff-fest": ("closed", "2026-12-08"),
             "asff": ("open", "2027-01-20"),
+            "aswan": ("closed", "2026-12-20"),
             "cannes-cinef": ("open", "2027-02-15"),
             "ismailia": ("open", "2027-02-28"),
             "alternativa": ("open", "2027-03-01"),
@@ -44,6 +45,8 @@ class DataIntegrityTests(unittest.TestCase):
             "afac-doc": ("upcoming", None),
             "mawred-grants": ("closed", "2026-10-19"),
             "amman": ("open", "2027-03-06"),
+            "krakow": ("open", "2027-01-31"),
+            "locarno-pardi": ("open", "2027-02-19"),
             "wcf-berlinale": ("upcoming", None),
             "annecy-2027": ("open", "2027-02-15"),
             "lafabrique-cinema": ("closed", None),
