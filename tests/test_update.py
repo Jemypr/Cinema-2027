@@ -87,14 +87,14 @@ class UpdateTests(unittest.TestCase):
                 "source": "https://official.example/apply",
             }]
         }
-        update.merge(items, reply, TODAY, check=lambda _url: True)
-        self.assertEqual(items[0]["status"], "under_review")
-        self.assertEqual(items[0]["opportunityStatus"], "unknown")
-        self.assertEqual(items[0]["verificationStatus"], "unverified")
-        self.assertTrue(all(v["status"] == "unverified" for v in items[0]["fieldVerification"].values()))
-        self.assertIsNone(items[0]["deadline"])
-        self.assertEqual(items[0]["deadlineType"], "unknown")
-        self.assertIn("لم يُعتمد", items[0]["verificationNotes"])
+        original = dict(items[0])
+        log = update.merge(items, reply, TODAY, check=lambda _url: True)
+        self.assertEqual(items[0], original)
+        self.assertEqual(items[0]["status"], "open")
+        self.assertEqual(items[0]["opportunityStatus"], "open")
+        self.assertEqual(items[0]["deadline"], "2027-01-01")
+        self.assertEqual(len(log), 1)
+        self.assertIn("اقتراح آلي غير معتمد؛ لم تتغير بيانات الفرصة", log[0])
 
     def test_new_aggregator_lead_is_not_added_as_open_or_with_a_confirmed_date(self):
         item = candidate()
