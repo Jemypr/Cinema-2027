@@ -134,6 +134,15 @@ the allowlist. Google News is always marked `discovery_only`.
   to run read-only tests and the live source attempt; the dedicated CI workflow
   also targets PR events.
 
-The existing Gemini integration remains in `update.py` and is unchanged. It is
-not used as source verification and is not part of this experimental discovery
-workflow.
+The existing Gemini integration remains in `update.py`, separate from this
+experimental discovery workflow. External pages and candidate URLs are fetched
+only through `safe_http.py`; the Gemini API call uses a fixed Google endpoint
+with redirects disabled. Gemini suggestions are not source verification:
+proposed dates and new records remain `under_review` with no current deadline
+until a human checks the official announcement.
+
+The published dataset records a status, `deadlineType`, `lastVerified`,
+`verificationSource`, and `verificationNotes`. Do not promote a discovery lead
+or a Gemini proposal directly to `open` or `confirmed`. For the current
+record-by-record audit limitation and unresolved records, see
+[`DATA_AUDIT.md`](DATA_AUDIT.md).
