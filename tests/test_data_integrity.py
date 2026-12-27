@@ -31,12 +31,30 @@ class DataIntegrityTests(unittest.TestCase):
         self.assertEqual(len(items), 33)
         errors, _warnings = validate_opportunities(items, today=dt.date(2026, 12, 27))
         self.assertEqual(errors, [])
-        self.assertTrue(all(i["opportunityStatus"] in {"unknown", "closed"} for i in items))
+        self.assertTrue(all(i["opportunityStatus"] in {"unknown", "open", "upcoming", "closed"} for i in items))
         self.assertTrue(all(i["verificationStatus"] in {"unverified", "partially_verified"} for i in items))
-        closed = [i for i in items if i["opportunityStatus"] == "closed"]
-        self.assertEqual([i["id"] for i in closed], ["maff-fest"])
-        self.assertEqual(closed[0]["deadline"], "2026-12-08")
-        self.assertEqual(closed[0]["fieldVerification"]["deadline"]["status"], "verified")
+        expected = {
+            "maff-fest": ("closed", "2026-12-08"),
+            "asff": ("open", "2027-01-20"),
+            "cannes-cinef": ("open", "2027-02-15"),
+            "ismailia": ("open", "2027-02-28"),
+            "alternativa": ("open", "2027-03-01"),
+            "dfi-spring": ("open", "2027-01-06"),
+            "maff-fund": ("open", "2027-01-15"),
+            "afac-doc": ("upcoming", None),
+            "mawred-grants": ("closed", "2026-10-19"),
+            "amman": ("open", "2027-03-06"),
+            "wcf-berlinale": ("upcoming", None),
+            "annecy-2027": ("open", "2027-02-15"),
+            "lafabrique-cinema": ("closed", None),
+        }
+        by_id = {item["id"]: item for item in items}
+        for item_id, (status, deadline) in expected.items():
+            self.assertEqual(by_id[item_id]["opportunityStatus"], status, item_id)
+            self.assertEqual(by_id[item_id]["deadline"], deadline, item_id)
+            evidence = by_id[item_id]["fieldVerification"]["opportunityStatus"]
+            self.assertEqual(evidence["status"], "verified", item_id)
+            self.assertEqual(evidence["verifiedAt"], "2026-12-27", item_id)
 
     def test_detects_duplicate_ids_invalid_dates_status_and_source(self):
         first = record(deadline="2027-02-30")
