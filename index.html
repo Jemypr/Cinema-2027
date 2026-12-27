@@ -407,6 +407,9 @@
     }
     .historical-note { padding: 8px 10px; border: 1px dashed var(--border-strong); border-radius: 9px; color: var(--muted); font-size: 0.76rem; background: rgba(148,163,184,0.045); }
     .badge-unverified { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.22); }
+    .fin-box.fee.is-free { border-inline-start-color: var(--emerald); background: rgba(52,211,153,0.06); }
+    .field-evidence { display: block; margin-top: 3px; color: var(--muted); font-size: 0.72rem; overflow-wrap: anywhere; }
+    .field-evidence a { color: #93c5fd; }
     .fin-value {
       font-size: 0.84rem;
       font-weight: 700;
@@ -861,6 +864,30 @@
         return !!evidence && evidence.status === 'verified' && !!evidence.sourceUrl && !!evidence.verifiedAt;
       }
 
+      function getFieldVerificationLabel(item, field) {
+        const evidence = item.fieldVerification && item.fieldVerification[field];
+        if (!evidence || evidence.status === 'unverified') return 'غير متحققة للدورة الحالية';
+        if (evidence.status === 'verification_failed') return 'تعذر التحقق';
+        if (evidence.status === 'partially_verified') return `تحقق جزئي — ${evidence.verifiedAt || 'دون تاريخ'}`;
+        if (evidence.status === 'verified') return `تم التحقق — ${evidence.verifiedAt}`;
+        return 'غير متحققة للدورة الحالية';
+      }
+
+      function getFieldEvidenceMarkup(item, field) {
+        const evidence = item.fieldVerification && item.fieldVerification[field];
+        if (!evidence || !['verified', 'partially_verified'].includes(evidence.status) ||
+            !evidence.sourceUrl || !evidence.verifiedAt) {
+          return '<small class="field-evidence">لا يوجد مصدر وتاريخ تحقق مسجلان لهذا الحقل.</small>';
+        }
+        try {
+          const source = new URL(evidence.sourceUrl);
+          if (!['http:', 'https:'].includes(source.protocol)) throw new Error('Unsupported source');
+          return `<small class="field-evidence">المصدر: <a href="${escapeHtml(source.href)}" target="_blank" rel="noopener noreferrer">فتح المصدر</a> — تاريخ التحقق: ${escapeHtml(evidence.verifiedAt)}</small>`;
+        } catch (e) {
+          return '<small class="field-evidence">مصدر التحقق غير صالح.</small>';
+        }
+      }
+
       function verificationBadgeInfo(item) {
         const labels = {
           verified: ['badge-open', 'تم التحقق'],
@@ -1050,29 +1077,32 @@
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
 
-              <div class="historical-note">بيانات مرجعية مسجلة سابقًا — غير متحققة للدورة الحالية. لا تعتمد عليها لتقدير الرسوم أو التمويل أو اتخاذ قرار التقديم.</div>
+              <div class="historical-note">بيانات مرجعية مسجلة سابقًا. حالة التحقق والمصدر وتاريخ التحقق موضحة لكل معلومة عند توفرها؛ لا تعتمد على أي معلومة بلا توثيق للدورة الحالية.</div>
               <div class="finance-split">
-                <div class="fin-box fee unverified">
-                  <div class="fin-label">رسوم التقديم — غير متحققة</div>
+                <div class="fin-box fee ${isFieldVerified(item, 'isFree') && item.isFree ? 'is-free' : ''}">
+                  <div class="fin-label">رسوم التقديم — ${getFieldVerificationLabel(item, 'entryFee')}</div>
                   <div class="fin-value">${escapeHtml(item.entryFee || 'لا توجد معلومة موثقة')}</div>
+                  ${getFieldEvidenceMarkup(item, 'entryFee')}
                 </div>
-                <div class="fin-box award unverified">
-                  <div class="fin-label">${awardTitle} — غير متحقق</div>
+                <div class="fin-box award">
+                  <div class="fin-label">${awardTitle} — ${getFieldVerificationLabel(item, 'awardOrFunding')}</div>
                   <div class="fin-value">${escapeHtml(item.awardOrFunding || 'لا توجد معلومة موثقة')}</div>
+                  ${getFieldEvidenceMarkup(item, 'awardOrFunding')}
                 </div>
               </div>
 
               <div class="card-meta">
                 <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}</span></div>
-                <div class="meta-row"><span class="meta-label">المكان — غير متحقق للدورة الحالية:</span><span>${escapeHtml(item.location)}</span></div>
-                <div class="meta-row"><span class="meta-label">الفئات — غير متحققة للدورة الحالية:</span><span>${escapeHtml(item.categories)}</span></div>
+                <div class="meta-row"><span class="meta-label">المكان — ${getFieldVerificationLabel(item, 'location')}:</span><span>${escapeHtml(item.location)}${getFieldEvidenceMarkup(item, 'location')}</span></div>
+                <div class="meta-row"><span class="meta-label">الفئات — ${getFieldVerificationLabel(item, 'categories')}:</span><span>${escapeHtml(item.categories)}${getFieldEvidenceMarkup(item, 'categories')}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
-                <div class="meta-row"><span class="meta-label">الأهلية — غير متحققة للدورة الحالية:</span><span>${escapeHtml(item.eligibility)}</span></div>
+                <div class="meta-row"><span class="meta-label">الأهلية — ${getFieldVerificationLabel(item, 'eligibility')}:</span><span>${escapeHtml(item.eligibility)}${getFieldEvidenceMarkup(item, 'eligibility')}</span></div>
                 ${item.verificationNotes ? `<div class="meta-row"><span class="meta-label">ملاحظة التحقق:</span><span>${escapeHtml(item.verificationNotes)}</span></div>` : ''}
               </div>
 
               <div class="card-details ${isOpen ? 'open' : ''}">
-                <strong style="color:var(--muted);">متطلبات وتفاصيل مسجلة سابقًا — غير متحققة للدورة الحالية:</strong>
+                <strong style="color:var(--muted);">متطلبات وتفاصيل مسجلة سابقًا — ${getFieldVerificationLabel(item, 'requirements')}:</strong>
+                ${getFieldEvidenceMarkup(item, 'requirements')}
                 <ul>
                   ${(item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
                 </ul>
