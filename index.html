@@ -913,17 +913,17 @@
       function getStatusDateInfo(item) {
         const status = getOpportunityStatus(item);
         if (status === 'closed') {
-          return { label: 'حالة التقديم', value: item.deadline ? `مغلق بالفعل — انتهى التقديم في ${item.deadline}` : 'مغلق بالفعل' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline ? `مغلق بالفعل — انتهى التقديم في ${item.deadline}` : 'مغلق بالفعل' };
         }
         if (status === 'upcoming') {
-          return { label: 'حالة التقديم', value: item.opens ? `يفتح في ${item.opens}` : 'قريباً — راجع صفحة الجهة' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'opens') && item.opens ? `يفتح في ${item.opens}` : 'قريباً — راجع صفحة الجهة' };
         }
         if (status === 'not_announced') return { label: 'حالة التقديم', value: 'لم يُعلن عن الموعد بعد' };
         if (status === 'open') {
-          if (item.deadlineType === 'rolling' && item.deadlineType) {
+          if (item.deadlineType === 'rolling' && isFieldVerified(item, 'deadlineType')) {
             return { label: 'حالة التقديم', value: 'التقديم مستمر دون موعد نهائي ثابت' };
           }
-          return { label: 'حالة التقديم', value: item.deadline ? `آخر موعد ${item.deadline}` : 'مفتوح — راجع صفحة الجهة للموعد النهائي' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline ? `آخر موعد ${item.deadline}` : 'مفتوح — راجع صفحة الجهة للموعد النهائي' };
         }
         return { label: 'حالة التقديم', value: 'راجع صفحة الجهة لمعرفة حالة التقديم' };
       }
