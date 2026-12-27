@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compile Python files
-        run: python -m py_compile discover.py verify.py tests/test_discover.py tests/test_verify.py
+        run: python -m py_compile safe_http.py discover.py verify.py tests/test_discover.py tests/test_verify.py
 
       - name: Validate source configuration
         run: python -m json.tool search_sources.json

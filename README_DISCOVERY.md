@@ -15,9 +15,16 @@ python3 verify.py
 python3 -m unittest discover -s tests -v
 ```
 
+`safe_http.py` is the shared guarded transport used by both discovery and
+verification. It restricts requests to HTTP/HTTPS on ports 80/443, resolves and
+pins public IPs, blocks local/private/link-local/reserved destinations, and
+revalidates redirect targets before connecting. HTTPS uses the standard TLS
+certificate and hostname verification.
+
 Discovery fetches configured RSS/Atom feeds, configured open-calls pages, and
-Google News RSS queries. It saves leads to `discovered_raw.json`. Verification
-checks the available source and application links and writes:
+Google News RSS queries through that shared transport. It saves leads to
+`discovered_raw.json`. Verification checks the available source and application
+links and writes:
 
 - `verification_report.json`: all candidates, preliminary status, link checks,
   date candidates, and source failures.

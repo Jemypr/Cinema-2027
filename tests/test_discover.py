@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-import urllib.error
 
 import discover
+import safe_http
 
 
 RSS = b"""<?xml version="1.0"?>
@@ -27,6 +27,37 @@ ATOM = """<?xml version="1.0"?>
   <updated>2026-12-26T12:00:00Z</updated>
   <summary>فتح باب التقديم</summary>
 </entry></feed>""".encode("utf-8")
+
+
+class FakeResponse:
+    def __init__(self, status=200, headers=None, body=b""):
+        self.status = status
+        self.headers = headers or {}
+        self.body = body
+
+    def getheader(self, name, default=None):
+        return self.headers.get(name, default)
+
+    def getheaders(self):
+        return list(self.headers.items())
+
+    def read(self, _limit=-1):
+        return self.body
+
+
+class FakeConnection:
+    def __init__(self, response):
+        self.response = response
+        self.closed = False
+
+    def request(self, *_args, **_kwargs):
+        pass
+
+    def getresponse(self):
+        return self.response
+
+    def close(self):
+        self.closed = True
 
 
 class DiscoverTests(unittest.TestCase):
@@ -181,9 +212,7 @@ class DiscoverTests(unittest.TestCase):
                 }
             ],
         }
-        with mock.patch.object(
-            discover, "fetch_feed", side_effect=urllib.error.URLError("unavailable")
-        ):
+        with mock.patch.object(discover, "fetch_feed", side_effect=safe_http.SafeHTTPError("unavailable")):
             tasks, records, failures, source_results = discover.collect(config, max_workers=1)
         self.assertEqual(len(tasks), 1)
         self.assertEqual(records, [])
@@ -214,7 +243,7 @@ class DiscoverTests(unittest.TestCase):
 
         def fetch(task):
             if "bad.example" in task["url"]:
-                raise urllib.error.URLError("unavailable")
+                raise safe_http.SafeHTTPError("unavailable")
             return [record]
 
         with mock.patch.object(discover, "fetch_feed", side_effect=fetch):
@@ -229,16 +258,107 @@ class DiscoverTests(unittest.TestCase):
 
     def test_source_failures_are_classified_by_network_or_parse_error(self):
         cases = (
-            (urllib.error.HTTPError("https://x", 503, "busy", {}, None), "http"),
-            (urllib.error.URLError(socket.gaierror("no DNS")), "dns"),
-            (urllib.error.URLError(TimeoutError("slow")), "timeout"),
-            (TimeoutError("slow"), "timeout"),
+            (safe_http.HTTPStatusError(503, "https://x"), "http"),
+            (safe_http.DNSResolutionError("no DNS"), "dns"),
+            (safe_http.SafeHTTPError("timeout: slow"), "timeout"),
             (discover.ET.ParseError("bad XML"), "rss_parse"),
-            (ConnectionResetError("reset"), "connection"),
+            (safe_http.SafeHTTPError("connection_error: reset"), "connection"),
         )
         for error, expected in cases:
             with self.subTest(error=error):
                 self.assertEqual(discover.classify_source_error(error), expected)
+
+    def test_fetch_feed_blocks_private_ip_before_opening_connection(self):
+        task = {
+            "url": "http://10.0.0.12/feed.xml",
+            "category": "training",
+            "query": "",
+            "search_language": "en",
+        }
+        with mock.patch("safe_http.http.client.HTTPConnection") as connection:
+            with self.assertRaisesRegex(safe_http.UnsafeURL, "non_public_address"):
+                discover.fetch_feed(task)
+        connection.assert_not_called()
+
+    def test_fetch_feed_pins_public_dns_answer_to_prevent_rebinding(self):
+        task = {
+            "url": "https://feeds.example.org/feed.xml",
+            "category": "training",
+            "query": "",
+            "search_language": "en",
+            "source_kind": "official_rss",
+            "source_name": "test",
+        }
+        response_body = b"<rss><channel/></rss>"
+        connection = FakeConnection(FakeResponse(body=response_body))
+        resolver_calls = []
+
+        def changing_resolver(hostname, port, **kwargs):
+            resolver_calls.append((hostname, port))
+            address = "93.184.216.34" if len(resolver_calls) == 1 else "10.0.0.8"
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, port))]
+
+        with mock.patch("safe_http._PinnedHTTPSConnection", return_value=connection) as connect:
+            records = discover.fetch_feed(task, resolver=changing_resolver)
+        self.assertEqual(records, [])
+        self.assertEqual(len(resolver_calls), 1)
+        self.assertEqual(connect.call_args.args[1], "93.184.216.34")
+        self.assertTrue(connection.closed)
+
+    def test_fetch_feed_rejects_redirect_to_internal_destination(self):
+        task = {
+            "url": "https://feeds.example.org/feed.xml",
+            "category": "training",
+            "query": "",
+            "search_language": "en",
+        }
+        connection = FakeConnection(
+            FakeResponse(302, {"Location": "http://127.0.0.1/private"})
+        )
+        with mock.patch(
+            "safe_http._PinnedHTTPSConnection", return_value=connection
+        ) as connect:
+            with self.assertRaisesRegex(safe_http.UnsafeURL, "non_public_address"):
+                discover.fetch_feed(
+                    task,
+                    resolver=lambda host, port, **kwargs: [
+                        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", port))
+                    ],
+                )
+        self.assertEqual(connect.call_count, 1)
+        self.assertTrue(connection.closed)
+
+    def test_fetch_feed_allows_redirect_to_public_external_host(self):
+        task = {
+            "url": "https://feeds.example.org/feed.xml",
+            "category": "training",
+            "query": "",
+            "search_language": "en",
+        }
+        first = FakeConnection(
+            FakeResponse(302, {"Location": "https://cdn.example.net/feed.xml"})
+        )
+        second = FakeConnection(FakeResponse(body=RSS))
+        calls = []
+        dns = {
+            "feeds.example.org": "93.184.216.34",
+            "cdn.example.net": "93.184.216.35",
+        }
+
+        def resolver(hostname, port, **kwargs):
+            calls.append(hostname)
+            address = dns[hostname]
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, port))]
+
+        with mock.patch(
+            "safe_http._PinnedHTTPSConnection", side_effect=[first, second]
+        ):
+            records = discover.fetch_feed(task, resolver=resolver)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["url"], "https://example.org/opportunity")
+        self.assertEqual(calls, ["feeds.example.org", "cdn.example.net"])
+        self.assertTrue(first.closed)
+        self.assertTrue(second.closed)
 
     def test_cli_saves_failure_report_when_every_source_fails(self):
         with tempfile.TemporaryDirectory() as directory:

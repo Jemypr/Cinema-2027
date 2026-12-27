@@ -6,17 +6,17 @@ import datetime as dt
 import email.utils
 import html
 import html.parser
-import http.client
 import json
 import re
 import socket
 import sys
-import urllib.error
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
+
+from safe_http import DNSResolutionError, HTTPStatusError, SafeHTTPError
+from safe_http import fetch_public as fetch_public_resource
 
 USER_AGENT = "Cinema-2027-discovery/1.0 (+https://jemypr.github.io/Cinema-2027/)"
 DEFAULT_CONFIG = Path(__file__).with_name("search_sources.json")
@@ -294,14 +294,19 @@ def build_tasks(config):
     return [task for task in tasks if task.get("enabled", True)]
 
 
-def fetch_feed(task, timeout=20):
-    request = urllib.request.Request(task["url"], headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        content = response.read(5_000_000)
+def fetch_feed(task, timeout=20, resolver=socket.getaddrinfo):
+    response = fetch_public_resource(
+        task["url"],
+        timeout=timeout,
+        max_bytes=5_000_000,
+        headers={"User-Agent": USER_AGENT},
+        resolver=resolver,
+    )
+    content = response.body
     if task.get("transport") == "html":
         return parse_open_calls_page(
             content,
-            task["url"],
+            response.url,
             task["category"],
             task["source_name"],
             task["search_language"],
@@ -311,32 +316,26 @@ def fetch_feed(task, timeout=20):
         )
     return parse_feed(
         content,
-        task["url"],
+        response.url,
         task["category"],
-        task["query"],
+        task.get("query", ""),
         task["search_language"],
-        task["source_kind"],
-        task["source_name"],
+        task.get("source_kind", "discovery_only"),
+        task.get("source_name", ""),
     )
 
 
 def classify_source_error(error):
-    if isinstance(error, urllib.error.HTTPError):
+    if isinstance(error, HTTPStatusError):
         return "http"
-    if isinstance(error, urllib.error.URLError):
-        reason = error.reason
-        if isinstance(reason, socket.gaierror):
-            return "dns"
-        if isinstance(reason, (TimeoutError, socket.timeout)):
-            return "timeout"
-        return "connection"
-    if isinstance(error, (TimeoutError, socket.timeout)):
-        return "timeout"
     if isinstance(error, ET.ParseError):
         return "rss_parse"
-    if isinstance(error, socket.gaierror):
+    if isinstance(error, DNSResolutionError):
         return "dns"
-    if isinstance(error, http.client.HTTPException):
+    message = str(error).lower()
+    if "timeout" in message:
+        return "timeout"
+    if "http_protocol_error" in message:
         return "http_protocol"
     return "connection"
 
@@ -363,10 +362,7 @@ def collect(config, max_workers=8):
                     }
                 )
             except (
-                urllib.error.HTTPError,
-                OSError,
-                urllib.error.URLError,
-                http.client.HTTPException,
+                SafeHTTPError,
                 ET.ParseError,
                 ValueError,
             ) as exc:

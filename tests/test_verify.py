@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import safe_http
 import verify
 
 
@@ -44,6 +45,9 @@ class FakeResponse:
 
     def getheader(self, name, default=None):
         return self.headers.get(name, default)
+
+    def getheaders(self):
+        return list(self.headers.items())
 
     def read(self, _limit=-1):
         return self.body
@@ -154,11 +158,12 @@ class VerifyTests(unittest.TestCase):
 
     def test_network_failures_are_reported_as_unreachable(self):
         with mock.patch(
-            "verify.resolve_public_url", side_effect=verify.UnsafeURL("dns_resolution_failed")
+            "verify.fetch_public",
+            side_effect=safe_http.DNSResolutionError("dns_resolution_failed"),
         ):
             result = verify.check_url("https://official.example/call")
         self.assertFalse(result["reachable"])
-        self.assertEqual(result["error"], "dns_resolution_failed")
+        self.assertIn("dns_resolution_failed", result["error"])
 
     def test_blocks_local_private_and_internal_addresses_before_connecting(self):
         for url in (
@@ -187,8 +192,8 @@ class VerifyTests(unittest.TestCase):
         resolver = lambda *_args, **_kwargs: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("192.168.1.10", 443))
         ]
-        with self.assertRaisesRegex(verify.UnsafeURL, "non_public_address"):
-            verify.resolve_public_url("https://public.example/call", resolver=resolver)
+        with self.assertRaisesRegex(safe_http.UnsafeURL, "non_public_address"):
+            safe_http._public_destination("https://public.example/call", resolver=resolver)
 
     def test_validates_and_allows_public_cross_domain_redirect(self):
         first_url = "https://official.example/start"
@@ -203,8 +208,8 @@ class VerifyTests(unittest.TestCase):
             (first_url, "official.example", 443, ["93.184.216.34"]),
             (second_url, "submissions.other.example", 443, ["93.184.216.35"]),
         ]
-        with mock.patch("verify.resolve_public_url", side_effect=destinations) as resolve, mock.patch(
-            "verify._PinnedHTTPSConnection", side_effect=[first, second]
+        with mock.patch("safe_http._public_destination", side_effect=destinations) as resolve, mock.patch(
+            "safe_http._PinnedHTTPSConnection", side_effect=[first, second]
         ):
             result = verify.check_url(first_url)
         self.assertTrue(result["reachable"])
@@ -216,12 +221,12 @@ class VerifyTests(unittest.TestCase):
     def test_blocks_redirect_to_private_destination_before_connecting(self):
         connection = FakeConnection(FakeResponse(302, {"Location": "http://127.0.0.1/admin"}))
         with mock.patch(
-            "verify.resolve_public_url",
+            "safe_http._public_destination",
             side_effect=[
                 ("https://official.example/start", "official.example", 443, ["93.184.216.34"]),
-                verify.UnsafeURL("non_public_address"),
+                safe_http.UnsafeURL("non_public_address"),
             ],
-        ), mock.patch("verify._PinnedHTTPSConnection", return_value=connection) as create_connection:
+        ), mock.patch("safe_http._PinnedHTTPSConnection", return_value=connection) as create_connection:
             result = verify.check_url("https://official.example/start")
         self.assertFalse(result["reachable"])
         self.assertEqual(result["error"], "non_public_address")
@@ -235,23 +240,23 @@ class VerifyTests(unittest.TestCase):
             443,
             ["93.184.216.34"],
         )
-        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
-            "verify._PinnedHTTPSConnection",
+        with mock.patch("safe_http._public_destination", return_value=safe_destination), mock.patch(
+            "safe_http._PinnedHTTPSConnection",
             return_value=FakeConnection(FakeResponse(403)),
         ):
             response = verify.check_url("https://official.example/call")
         self.assertEqual(response["error"], "http_403")
         self.assertEqual(response["status"], 403)
 
-        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
-            "verify._PinnedHTTPSConnection",
+        with mock.patch("safe_http._public_destination", return_value=safe_destination), mock.patch(
+            "safe_http._PinnedHTTPSConnection",
             return_value=FakeConnection(request_error=socket.timeout("slow")),
         ):
             response = verify.check_url("https://official.example/call")
         self.assertTrue(response["error"].startswith("timeout:"))
 
-        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
-            "verify._PinnedHTTPSConnection",
+        with mock.patch("safe_http._public_destination", return_value=safe_destination), mock.patch(
+            "safe_http._PinnedHTTPSConnection",
             return_value=FakeConnection(request_error=ConnectionResetError("reset")),
         ):
             response = verify.check_url("https://official.example/call")
