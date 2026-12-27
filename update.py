@@ -115,22 +115,11 @@ def merge(items, reply, today, check=alive):
         ):
             previous_label = previous_deadline or "غير مسجل"
             log.append(
-                f"- موعد مقترح **{it['title']}**: {previous_label} ← {c['deadline']} "
-                f"(غير معتمد، يتطلب تحققاً بشرياً) ([المصدر]({c['source']}))"
+                f"- اقتراح موعد جديد **{it['title']}**: {previous_label} ← {c['deadline']} "
+                f"(اقتراح آلي غير معتمد؛ لم تتغير بيانات الفرصة) ([المصدر]({c['source']}))"
             )
-            it.update(
-                deadline=None,
-                deadlineLabel="الموعد غير مؤكد — مراجعة مطلوبة",
-                opens=None,
-                status="under_review",
-                opportunityStatus="unknown",
-                verificationStatus="unverified",
-                fieldVerification=unverified_field_metadata(),
-                deadlineType="unknown",
-                lastVerified=None,
-                verificationSource=None,
-                verificationNotes=f"اقترح Gemini موعداً {c['deadline']}؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: {c['source']}",
-            )
+            # Discovery suggestions must never erase verified data. A human review
+            # is required before any existing opportunity field is changed.
     for n in reply.get("new", []):
         if not all(isinstance(n.get(f), str) and n[f] for f in FIELDS):
             continue

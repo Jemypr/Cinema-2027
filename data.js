@@ -3,8 +3,8 @@ window.ITEMS = [
  {
   "id": "maff-fest",
   "type": "festival",
-  "status": "open",
-  "opportunityStatus": "open",
+  "status": "closed",
+  "opportunityStatus": "closed",
   "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
@@ -75,8 +75,8 @@ window.ITEMS = [
   },
   "isFree": true,
   "title": "مهرجان مالمو للسينما العربية (MAFF) 2027",
-  "deadline": "2026-12-30",
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2026-12-08",
+  "deadlineLabel": "انتهى التقديم في 8 ديسمبر 2026",
   "location": "مالمو، السويد",
   "entryFee": "مجاني — بدون رسوم تقديم",
   "awardOrFunding": "شهادات وجوائز مسابقات رسمية (بدون رسوم عرض)",
@@ -93,7 +93,7 @@ window.ITEMS = [
   "deadlineType": "fixed",
   "lastVerified": "2026-12-27",
   "verificationSource": "https://www.maffswe.com/submit/",
-  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
+  "verificationNotes": "تم التحقق من أن الموعد النهائي لدورة 2027 كان 8 ديسمبر 2026، وبالتالي التقديم مغلق.",
   "opens": null
  },
  {
