@@ -350,7 +350,7 @@
     .card.soon { border-top-color: var(--gold); }
     .card.closed { border-top-color: var(--closed); opacity: 0.88; }
     .card.upcoming { border-top-color: var(--gold); }
-    .card.not_announced, .card.under_review { border-top-color: var(--border-strong); }
+    .card.not_announced, .card.unknown { border-top-color: var(--border-strong); }
 
     .card-head {
       display: flex;
@@ -397,7 +397,7 @@
       background: rgba(7, 8, 12, 0.65);
     }
     .fin-box.fee { border-inline-start: 3px solid var(--sky); }
-    .fin-box.fee.is-free { border-inline-start-color: var(--emerald); background: rgba(52,211,153,0.06); }
+    .fin-box.unverified { border-color: rgba(148,163,184,0.28); background: rgba(148,163,184,0.045); }
     .fin-box.award { border-inline-start: 3px solid var(--gold); background: rgba(229,169,60,0.06); }
     .fin-label {
       font-size: 0.72rem;
@@ -405,6 +405,8 @@
       font-weight: 700;
       margin-bottom: 2px;
     }
+    .historical-note { padding: 8px 10px; border: 1px dashed var(--border-strong); border-radius: 9px; color: var(--muted); font-size: 0.76rem; background: rgba(148,163,184,0.045); }
+    .badge-unverified { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.22); }
     .fin-value {
       font-size: 0.84rem;
       font-weight: 700;
@@ -617,7 +619,7 @@
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-num" id="statTotal">28</div>
+            <div class="stat-num" id="statTotal">0</div>
             <div class="stat-label">فرصة</div>
           </div>
           <div class="stat-card">
@@ -625,12 +627,12 @@
             <div class="stat-label">فرص مفتوحة مؤكدة</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num emerald" id="statFree">4</div>
+            <div class="stat-num emerald" id="statFree">0</div>
             <div class="stat-label">مهرجانات مجانية</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num gold" id="statSites">28</div>
-            <div class="stat-label">روابط جهات مسجلة</div>
+            <div class="stat-num gold" id="statSites">0</div>
+            <div class="stat-label">نطاقات مواقع مسجلة</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="statTracked">0</div>
@@ -646,13 +648,13 @@
         <button type="button" class="search-clear" id="searchClear" aria-label="مسح البحث">&times;</button>
       </div>
       <div class="tabs" id="tabsBar">
-        <button type="button" class="tab-btn active" data-tab="all">الكل <span class="tab-count" id="cAll">12</span></button>
-        <button type="button" class="tab-btn" data-tab="festival">مهرجانات <span class="tab-count" id="cFest">6</span></button>
-        <button type="button" class="tab-btn" data-tab="grant">منح ودعم <span class="tab-count" id="cGrant">6</span></button>
-        <button type="button" class="tab-btn" data-tab="free">مجاني <span class="tab-count" id="cFree">3</span></button>
+        <button type="button" class="tab-btn active" data-tab="all">الكل <span class="tab-count" id="cAll">0</span></button>
+        <button type="button" class="tab-btn" data-tab="festival">مهرجانات <span class="tab-count" id="cFest">0</span></button>
+        <button type="button" class="tab-btn" data-tab="grant">منح ودعم <span class="tab-count" id="cGrant">0</span></button>
+        <button type="button" class="tab-btn" data-tab="free">مجاني <span class="tab-count" id="cFree">0</span></button>
         <button type="button" class="tab-btn" data-tab="saved">قائمتي <span class="tab-count" id="cSaved">0</span></button>
-        <button type="button" class="tab-btn" data-tab="h2">النصف الثاني 2027 <span class="tab-count" id="cH2">9</span></button>
-        <button type="button" class="tab-btn" data-tab="sites">روابط الجهات <span class="tab-count" id="cSites">28</span></button>
+        <button type="button" class="tab-btn" data-tab="h2">النصف الثاني 2027 <span class="tab-count" id="cH2">0</span></button>
+        <button type="button" class="tab-btn" data-tab="sites">مواقع مسجلة <span class="tab-count" id="cSites">0</span></button>
       </div>
       <div class="tabs" id="statusBar" aria-label="تصفية حسب حالة الفرصة">
         <button type="button" class="tab-btn active" data-status="all">كل الحالات</button>
@@ -660,7 +662,7 @@
         <button type="button" class="tab-btn" data-status="upcoming">قريباً</button>
         <button type="button" class="tab-btn" data-status="closed">مغلق بالفعل</button>
         <button type="button" class="tab-btn" data-status="not_announced">لم يُعلن عن الموعد بعد</button>
-        <button type="button" class="tab-btn" data-status="under_review">قيد المراجعة</button>
+        <button type="button" class="tab-btn" data-status="unknown">حالة غير محددة</button>
       </div>
       <div class="stage-row" id="stageBar">
         <span class="stage-label">مرحلة مشروعك:</span>
@@ -747,7 +749,7 @@
         return item.stages || STAGE_MAP[item.id] || ['completed'];
       }
       function isH2(item) {
-        return item.half === 'h2' && getOpportunityStatus(item) !== 'under_review';
+        return item.half === 'h2' && isFieldVerified(item, 'half');
       }
 
       let state = {
@@ -844,37 +846,51 @@
       }
 
       function getOpportunityStatus(item) {
-        const validStatuses = ['open', 'upcoming', 'closed', 'not_announced', 'under_review'];
-        if (validStatuses.includes(item.status)) {
-          if (item.status !== 'under_review' && (!item.lastVerified || !item.verificationSource)) {
-            return 'under_review';
-          }
-          return item.status;
-        }
-        return 'under_review';
+        const validStatuses = ['open', 'upcoming', 'closed', 'not_announced', 'unknown'];
+        const status = item.opportunityStatus || (item.status === 'under_review' ? 'unknown' : item.status);
+        return validStatuses.includes(status) ? status : 'unknown';
+      }
+
+      function getVerificationStatus(item) {
+        const valid = ['verified', 'partially_verified', 'unverified', 'verification_failed'];
+        return valid.includes(item.verificationStatus) ? item.verificationStatus : 'unverified';
+      }
+
+      function isFieldVerified(item, field) {
+        const evidence = item.fieldVerification && item.fieldVerification[field];
+        return !!evidence && evidence.status === 'verified' && !!evidence.sourceUrl && !!evidence.verifiedAt;
+      }
+
+      function verificationBadgeInfo(item) {
+        const labels = {
+          verified: ['badge-open', 'تم التحقق'],
+          partially_verified: ['badge-soon', 'تحقق جزئي'],
+          unverified: ['badge-unverified', 'البيانات غير متحققة'],
+          verification_failed: ['badge-closed', 'تعذر التحقق']
+        };
+        const [cls, label] = labels[getVerificationStatus(item)];
+        return { cls, label };
       }
 
       function getStatusDateInfo(item) {
         const status = getOpportunityStatus(item);
         if (status === 'closed') {
-          return { label: 'الحالة', value: 'مغلق بالفعل' + (item.deadline ? ` — الموعد السابق: ${item.deadline}` : '') };
+          return { label: 'حالة التقديم', value: 'مغلق بالفعل' +
+            (isFieldVerified(item, 'deadline') && item.deadline ? ` — آخر موعد: ${item.deadline}` : '') };
         }
         if (status === 'upcoming') {
-          return { label: 'يفتح في', value: item.opens || 'لم يُعلن عن الموعد بعد' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'opens') && item.opens
+            ? `يفتح في ${item.opens}` : 'قريباً — موعد الفتح غير متحقق' };
         }
-        if (status === 'not_announced') {
-          return { label: 'الموعد', value: 'لم يُعلن عن الموعد بعد' };
+        if (status === 'not_announced') return { label: 'حالة التقديم', value: 'لم يُعلن عن الموعد بعد' };
+        if (status === 'open') {
+          if (item.deadlineType === 'rolling' && isFieldVerified(item, 'deadlineType')) {
+            return { label: 'حالة التقديم', value: 'مفتوح — التقديم مستمر دون موعد نهائي ثابت' };
+          }
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline
+            ? `مفتوح — آخر موعد ${item.deadline}` : 'مفتوح — الموعد النهائي غير متحقق' };
         }
-        if (status === 'under_review') {
-          return { label: 'حالة التحقق', value: 'الموعد غير مؤكد — مراجعة مطلوبة' };
-        }
-        if (item.deadlineType === 'rolling') {
-          return { label: 'الموعد النهائي', value: 'التقديم مستمر — موعد نهائي غير محدد' };
-        }
-        return {
-          label: 'آخر موعد',
-          value: item.deadlineLabel || item.deadline || 'لم يُعلن عن الموعد بعد'
-        };
+        return { label: 'حالة التقديم', value: 'غير محددة — لم يتم التحقق من حالة الدورة الحالية' };
       }
 
       function statusBadgeInfo(status) {
@@ -883,29 +899,40 @@
           upcoming: ['badge-soon', 'قريباً'],
           closed: ['badge-closed', 'مغلق بالفعل'],
           not_announced: ['badge-under-review', 'لم يُعلن عن الموعد بعد'],
-          under_review: ['badge-under-review', 'قيد المراجعة']
+          unknown: ['badge-under-review', 'حالة غير محددة']
         };
-        const [cls, label] = labels[status] || labels.under_review;
+        const [cls, label] = labels[status] || labels.unknown;
         return { cls, label };
+      }
+
+      function getRegisteredSiteCount() {
+        const hosts = new Set();
+        ITEMS.forEach(item => {
+          const candidate = item.officialSite || item.url;
+          try { if (candidate) hosts.add(new URL(candidate).hostname.toLowerCase().replace(/^www\\./, '')); } catch (e) {}
+        });
+        return hosts.size;
       }
 
       function updateCounts() {
         const trackedCount = ITEMS.filter(it => state.trackStatus[it.id] && state.trackStatus[it.id] !== 'none').length;
+        const verifiedFreeCount = ITEMS.filter(i => i.isFree === true && isFieldVerified(i, 'isFree')).length;
+        const siteCount = getRegisteredSiteCount();
         document.getElementById('statTracked').textContent = trackedCount;
         document.getElementById('cSaved').textContent = trackedCount;
         document.getElementById('cAll').textContent = ITEMS.length;
         document.getElementById('cFest').textContent = ITEMS.filter(i => i.type === 'festival').length;
         document.getElementById('cGrant').textContent = ITEMS.filter(i => i.type === 'grant').length;
         document.getElementById('statOpen').textContent = ITEMS.filter(i => getOpportunityStatus(i) === 'open').length;
-        document.getElementById('cFree').textContent = ITEMS.filter(i => i.isFree && getOpportunityStatus(i) !== 'under_review').length;
+        document.getElementById('cFree').textContent = verifiedFreeCount;
         document.getElementById('statTotal').textContent = ITEMS.length;
-        document.getElementById('statFree').textContent = ITEMS.filter(i => i.isFree && getOpportunityStatus(i) !== 'under_review').length;
+        document.getElementById('statFree').textContent = verifiedFreeCount;
         const stSites = document.getElementById('statSites');
-        if (stSites) stSites.textContent = ITEMS.length;
+        if (stSites) stSites.textContent = siteCount;
         const cH2 = document.getElementById('cH2');
         if (cH2) cH2.textContent = ITEMS.filter(isH2).length;
         const cSites = document.getElementById('cSites');
-        if (cSites) cSites.textContent = ITEMS.length;
+        if (cSites) cSites.textContent = siteCount;
       }
 
       function getFilteredItems() {
@@ -914,7 +941,7 @@
           if (state.tab === 'festival' && item.type !== 'festival') return false;
           if (state.tab === 'grant' && item.type !== 'grant') return false;
           if (state.status !== 'all' && getOpportunityStatus(item) !== state.status) return false;
-          if (state.tab === 'free' && (!item.isFree || getOpportunityStatus(item) === 'under_review')) return false;
+          if (state.tab === 'free' && !(item.isFree === true && isFieldVerified(item, 'isFree'))) return false;
           if (state.tab === 'h2' && !isH2(item)) return false;
           if (state.stage !== 'all' && !getStages(item).includes(state.stage)) return false;
           if (state.tab === 'saved' && (!state.trackStatus[item.id] || state.trackStatus[item.id] === 'none')) return false;
@@ -939,7 +966,7 @@
         let html = `
           <div class="ig-panel">
             <div class="ig-note">
-              روابط الجهات وصفحات التقديم المسجلة (${ITEMS.length} جهة). الرابط المسجل لا يعني أن المصدر أو دورة التقديم قد تم التحقق منهما.
+              روابط الجهات وصفحات التقديم المسجلة (${getRegisteredSiteCount()} نطاقًا مسجلًا). هذه روابط مرشحة؛ لا يعني تسجيلها التحقق من الجهة أو دورة التقديم.
             </div>
             <div class="ig-table-wrap">
               <table>
@@ -1000,6 +1027,7 @@
         items.forEach(item => {
           const status = getOpportunityStatus(item);
           const b = statusBadgeInfo(status);
+          const verificationBadge = verificationBadgeInfo(item);
           const statusDate = getStatusDateInfo(item);
           const userSt = state.trackStatus[item.id] || 'none';
           const isOpen = !!state.expanded[item.id];
@@ -1012,8 +1040,9 @@
               <div class="card-head">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <span class="badge ${b.cls}">${b.label}</span>
+                  <span class="badge ${verificationBadge.cls}">${verificationBadge.label}</span>
                   <span class="badge ${typeCls}">${typeLabel}</span>
-                  ${item.isFree && status !== 'under_review' ? '<span class="badge badge-free">مجاني</span>' : ''}
+                  ${item.isFree === true && isFieldVerified(item, 'isFree') ? '<span class="badge badge-free">مجاني</span>' : ''}
                   ${isH2(item) ? '<span class="badge badge-soon">خريطة N2</span>'.replace('N2', 'النصف 2') : ''}
                 </div>
                 <span style="font-size:0.76rem; color:var(--gold-bright); font-weight:600; white-space:nowrap;">${escapeHtml(statusDate.value)}</span>
@@ -1021,28 +1050,29 @@
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
 
+              <div class="historical-note">بيانات مرجعية مسجلة سابقًا — غير متحققة للدورة الحالية. لا تعتمد عليها لتقدير الرسوم أو التمويل أو اتخاذ قرار التقديم.</div>
               <div class="finance-split">
-                <div class="fin-box fee ${item.isFree ? 'is-free' : ''}">
-                  <div class="fin-label">${status === 'under_review' ? 'رسوم التقديم (غير متحققة)' : 'رسوم التقديم (تدفعها)'}</div>
-                  <div class="fin-value">${escapeHtml(item.entryFee)}</div>
+                <div class="fin-box fee unverified">
+                  <div class="fin-label">رسوم التقديم — غير متحققة</div>
+                  <div class="fin-value">${escapeHtml(item.entryFee || 'لا توجد معلومة موثقة')}</div>
                 </div>
-                <div class="fin-box award">
-                  <div class="fin-label">${awardTitle}${status === 'under_review' ? ' (غير متحقق)' : ''}</div>
-                  <div class="fin-value">${escapeHtml(item.awardOrFunding)}</div>
+                <div class="fin-box award unverified">
+                  <div class="fin-label">${awardTitle} — غير متحقق</div>
+                  <div class="fin-value">${escapeHtml(item.awardOrFunding || 'لا توجد معلومة موثقة')}</div>
                 </div>
               </div>
 
               <div class="card-meta">
                 <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}</span></div>
-                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'المكان (غير متحقق):' : 'المكان:'}</span><span>${escapeHtml(item.location)}</span></div>
-                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'الفئات (غير متحققة):' : 'الفئات:'}</span><span>${escapeHtml(item.categories)}</span></div>
+                <div class="meta-row"><span class="meta-label">المكان — غير متحقق للدورة الحالية:</span><span>${escapeHtml(item.location)}</span></div>
+                <div class="meta-row"><span class="meta-label">الفئات — غير متحققة للدورة الحالية:</span><span>${escapeHtml(item.categories)}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
-                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'الأهلية (غير متحققة):' : 'الأهلية:'}</span><span>${escapeHtml(item.eligibility)}</span></div>
+                <div class="meta-row"><span class="meta-label">الأهلية — غير متحققة للدورة الحالية:</span><span>${escapeHtml(item.eligibility)}</span></div>
                 ${item.verificationNotes ? `<div class="meta-row"><span class="meta-label">ملاحظة التحقق:</span><span>${escapeHtml(item.verificationNotes)}</span></div>` : ''}
               </div>
 
               <div class="card-details ${isOpen ? 'open' : ''}">
-                <strong style="color:var(--gold-bright);">المتطلبات والتفاصيل الإضافية:</strong>
+                <strong style="color:var(--muted);">متطلبات وتفاصيل مسجلة سابقًا — غير متحققة للدورة الحالية:</strong>
                 <ul>
                   ${(item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
                 </ul>
@@ -1060,7 +1090,7 @@
                   </select>
                 </div>
                 <div class="actions-row">
-                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${status === 'under_review' ? 'صفحة المصدر المسجلة' : 'رابط التقديم'}</a>
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">صفحة مسجلة — تحقق من الدورة الحالية</a>
                   ${item.officialSite ? `<a href="${escapeHtml(item.officialSite)}" target="_blank" rel="noopener" class="btn btn-sm">موقع الجهة</a>` : ''}
                   <button type="button" class="btn btn-sm btn-toggle" data-id="${item.id}">${isOpen ? 'إخفاء المتطلبات' : 'الشروط والمتطلبات'}</button>
                   ${item.email ? `<button type="button" class="btn btn-sm btn-copy-email" data-email="${escapeHtml(item.email)}">نسخ الإيميل</button>` : ''}
