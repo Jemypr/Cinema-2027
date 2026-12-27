@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 OPPORTUNITY_STATUSES = {"open", "upcoming", "closed", "not_announced", "unknown"}
 LEGACY_STATUSES = {"open", "upcoming", "closed", "not_announced", "under_review"}
 VERIFICATION_STATUSES = {"verified", "partially_verified", "unverified", "verification_failed"}
-FIELD_NAMES = {"deadline", "opens", "deadlineType", "entryFee", "awardOrFunding", "eligibility", "requirements", "location", "categories", "isFree", "half", "stages"}
+FIELD_NAMES = {"opportunityStatus", "deadline", "opens", "deadlineType", "entryFee", "awardOrFunding", "eligibility", "requirements", "location", "categories", "isFree", "half", "stages"}
 DEADLINE_TYPES = {"fixed", "rolling", "multiple", "not_announced", "unknown"}
 REQUIRED_FIELDS = {"id", "type", "title", "opportunityStatus", "verificationStatus", "fieldVerification", "deadlineType", "lastVerified", "verificationSource", "verificationNotes"}
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -107,6 +107,12 @@ def validate_opportunities(items, today=None):
         elif opportunity_status in {"open", "upcoming", "closed", "not_announced"}:
             if not (_valid_source_url(source) and _valid_date(verified_at)):
                 errors.append(f"{label}: confirmed opportunity status requires source and lastVerified")
+            status_evidence = field_map.get("opportunityStatus") or {}
+            if status_evidence.get("status") != "verified" or not (
+                _valid_source_url(status_evidence.get("sourceUrl"))
+                and _valid_date(status_evidence.get("verifiedAt"))
+            ):
+                errors.append(f"{label}: current opportunity status requires field-level source and date")
         if opportunity_status == "open":
             if item.get("deadlineType") not in {"fixed", "multiple", "rolling"}:
                 errors.append(f"{label}: open status requires a known deadline type")
