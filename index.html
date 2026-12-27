@@ -913,24 +913,19 @@
       function getStatusDateInfo(item) {
         const status = getOpportunityStatus(item);
         if (status === 'closed') {
-          return { label: 'حالة التقديم', value: 'مغلق بالفعل' +
-            (isFieldVerified(item, 'deadline') && item.deadline ? ` — آخر موعد: ${item.deadline}` : '') };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline ? `مغلق بالفعل — انتهى التقديم في ${item.deadline}` : 'مغلق بالفعل' };
         }
         if (status === 'upcoming') {
-          return { label: 'حالة التقديم', value: isFieldVerified(item, 'opens') && item.opens
-            ? `يفتح في ${item.opens}` : 'قريباً — موعد الفتح غير متحقق' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'opens') && item.opens ? `يفتح في ${item.opens}` : 'قريباً — راجع صفحة الجهة' };
         }
         if (status === 'not_announced') return { label: 'حالة التقديم', value: 'لم يُعلن عن الموعد بعد' };
         if (status === 'open') {
           if (item.deadlineType === 'rolling' && isFieldVerified(item, 'deadlineType')) {
-            return { label: 'حالة التقديم', value: 'مفتوح — التقديم مستمر دون موعد نهائي ثابت' };
+            return { label: 'حالة التقديم', value: 'التقديم مستمر دون موعد نهائي ثابت' };
           }
-          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline
-            ? `آخر موعد ${item.deadline} — ${countdownText(item.deadline)}` : 'مفتوح — الموعد النهائي غير متحقق' };
+          return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline ? `آخر موعد ${item.deadline}` : 'مفتوح — راجع صفحة الجهة للموعد النهائي' };
         }
-        const m = /الموعد السابق في الملف: (\d{4}-\d\d-\d\d)/.exec(item.verificationNotes || '');
-        return { label: 'التقديم', value: m && daysLeft(m[1]) >= 0
-          ? `موعد مبدئي ${m[1]} — ${countdownText(m[1])}` : 'راجع الموعد في الموقع' };
+        return { label: 'حالة التقديم', value: 'راجع صفحة الجهة لمعرفة حالة التقديم' };
       }
 
       function statusBadgeInfo(status) {
@@ -989,7 +984,7 @@
           const hay = [
             item.title, item.location, item.categories, item.entryFee,
             item.awardOrFunding, item.eligibility, (item.requirements || []).join(' '),
-            item.email, item.deadlineLabel, item.verificationNotes
+            item.email, item.deadlineLabel
           ].filter(Boolean).join(' ').toLowerCase();
           return hay.includes(q);
         });
@@ -1006,7 +1001,7 @@
         let html = `
           <div class="ig-panel">
             <div class="ig-note">
-              روابط الجهات وصفحات التقديم المسجلة (${getRegisteredSiteCount()} نطاقًا مسجلًا). هذه روابط مرشحة؛ لا يعني تسجيلها التحقق من الجهة أو دورة التقديم.
+              روابط مواقع الجهات وصفحات التقديم المسجلة في الدليل.
             </div>
             <div class="ig-table-wrap">
               <table>
@@ -1067,9 +1062,7 @@
         items.forEach(item => {
           const status = getOpportunityStatus(item);
           const b = statusBadgeInfo(status);
-          const verificationBadge = verificationBadgeInfo(item);
           const statusDate = getStatusDateInfo(item);
-          const dateEvidenceField = status === 'upcoming' ? 'opens' : 'deadline';
           const userSt = state.trackStatus[item.id] || 'none';
           const isOpen = !!state.expanded[item.id];
           const typeLabel = item.type === 'festival' ? 'مهرجان' : 'منحة / صندوق';
@@ -1081,7 +1074,6 @@
               <div class="card-head">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   ${status === 'unknown' ? '' : `<span class="badge ${b.cls}">${b.label}</span>`}
-                  <span class="badge ${status === 'unknown' ? 'badge-unverified' : 'badge-open'}">${status === 'unknown' ? 'أكّد من الموقع' : '✓ مؤكد'}</span>
                   <span class="badge ${typeCls}">${typeLabel}</span>
                   ${item.isFree === true && isFieldVerified(item, 'isFree') ? '<span class="badge badge-free">مجاني</span>' : ''}
                   ${isH2(item) ? '<span class="badge badge-soon">خريطة N2</span>'.replace('N2', 'النصف 2') : ''}
@@ -1094,26 +1086,26 @@
               <div class="finance-split">
                 <div class="fin-box fee ${isFieldVerified(item, 'isFree') && item.isFree ? 'is-free' : ''}">
                   <div class="fin-label">رسوم التقديم</div>
-                  <div class="fin-value">${escapeHtml(item.entryFee || 'راجع الموقع')}</div>
+                  <div class="fin-value">${isFieldVerified(item, 'entryFee') ? escapeHtml(item.entryFee || 'غير معلومة') : 'غير معلومة حالياً'}</div>
                 </div>
                 <div class="fin-box award">
                   <div class="fin-label">${awardTitle}</div>
-                  <div class="fin-value">${escapeHtml(item.awardOrFunding || 'راجع الموقع')}</div>
+                  <div class="fin-value">${isFieldVerified(item, 'awardOrFunding') ? escapeHtml(item.awardOrFunding || 'غير معلومة') : 'غير معلومة حالياً'}</div>
                 </div>
               </div>
 
               <div class="card-meta">
                 <div class="meta-row"><span class="meta-label">المكان:</span><span>${escapeHtml(item.location)}</span></div>
-                <div class="meta-row"><span class="meta-label">الفئات:</span><span>${escapeHtml(item.categories)}</span></div>
+                <div class="meta-row"><span class="meta-label">الفئات:</span><span>${isFieldVerified(item, 'categories') ? escapeHtml(item.categories) : 'راجع الموقع الرسمي'}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
-                <div class="meta-row"><span class="meta-label">الأهلية:</span><span>${escapeHtml(item.eligibility)}</span></div>
-                ${status !== 'unknown' && item.verificationSource ? `<div class="meta-row"><span class="meta-label">المصدر:</span><span><a href="${escapeHtml(item.verificationSource)}" target="_blank" rel="noopener noreferrer">صفحة الجهة</a> — ${escapeHtml(item.lastVerified)}</span></div>` : ''}
+                <div class="meta-row"><span class="meta-label">الأهلية:</span><span>${isFieldVerified(item, 'eligibility') ? escapeHtml(item.eligibility) : 'راجع شروط الأهلية الرسمية'}</span></div>
+                ${isFieldVerified(item, 'opportunityStatus') && item.verificationSource ? `<div class="meta-row"><span class="meta-label">المصدر:</span><span><a href="${escapeHtml(item.verificationSource)}" target="_blank" rel="noopener noreferrer">صفحة الجهة</a> — ${escapeHtml(item.lastVerified)}</span></div>` : ''}
               </div>
 
               <div class="card-details ${isOpen ? 'open' : ''}">
                 <strong style="color:var(--muted);">الشروط والمتطلبات:</strong>
                 <ul>
-                  ${(item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+                  ${isFieldVerified(item, 'requirements') ? (item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('') : '<li>يرجى مراجعة الشروط على الموقع الرسمي.</li>'}
                 </ul>
                 ${item.email ? `<p style="margin-top:8px;"><strong>إيميل التواصل:</strong> <span class="ltr">${escapeHtml(item.email)}</span></p>` : ''}
               </div>

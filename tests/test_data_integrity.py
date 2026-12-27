@@ -31,8 +31,12 @@ class DataIntegrityTests(unittest.TestCase):
         self.assertEqual(len(items), 33)
         errors, _warnings = validate_opportunities(items, today=dt.date(2026, 12, 27))
         self.assertEqual(errors, [])
-        self.assertTrue(all(i["opportunityStatus"] == "unknown" for i in items))
-        self.assertTrue(all(i["verificationStatus"] == "unverified" for i in items))
+        self.assertTrue(all(i["opportunityStatus"] in {"unknown", "closed"} for i in items))
+        self.assertTrue(all(i["verificationStatus"] in {"unverified", "partially_verified"} for i in items))
+        closed = [i for i in items if i["opportunityStatus"] == "closed"]
+        self.assertEqual([i["id"] for i in closed], ["maff-fest"])
+        self.assertEqual(closed[0]["deadline"], "2026-12-08")
+        self.assertEqual(closed[0]["fieldVerification"]["deadline"]["status"], "verified")
 
     def test_detects_duplicate_ids_invalid_dates_status_and_source(self):
         first = record(deadline="2027-02-30")
