@@ -301,9 +301,9 @@ window.ITEMS = [
     "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://ismailiafilmfest.com/ismailia2027/20261202_En.aspx",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -311,9 +311,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://ismailiafilmfest.com/ismailia2027/20261202_En.aspx",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -363,8 +363,8 @@ window.ITEMS = [
   },
   "isFree": true,
   "title": "مهرجان الإسماعيلية الدولي (الدورة 27)",
-  "deadline": null,
-  "deadlineLabel": "التقديم مفتوح حتى نهاية فبراير 2027 — اليوم المحدد غير معلن",
+  "deadline": "2027-02-28",
+  "deadlineLabel": "حتى نهاية فبراير 2027",
   "location": "الإسماعيلية، مصر",
   "entryFee": "مجاني بالكامل (0$)",
   "awardOrFunding": "أفضل فيلم: $3,000 + تمثال | لجنة التحكيم: $2,000 لكل مسابقة",
@@ -378,7 +378,7 @@ window.ITEMS = [
   "email": "info@ismailiafilmfest.com",
   "officialSite": "https://ismailiafilmfest.com/",
   "url": "https://forms.gle/wff1BfAz8kkBFw6n6",
-  "deadlineType": "unknown",
+  "deadlineType": "fixed",
   "lastVerified": "2026-12-27",
   "verificationSource": "https://ismailiafilmfest.com/ismailia2027/20261202_En.aspx",
   "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
@@ -2323,9 +2323,9 @@ window.ITEMS = [
     "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.annecyfestival.com/en/take-part/submit-film",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -2333,9 +2333,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.annecyfestival.com/en/take-part/submit-film",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -2385,8 +2385,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "مهرجان آنسي الدولي لأفلام التحريك 2027 — فرنسا",
-  "deadline": null,
-  "deadlineLabel": "التقديم مفتوح — تختلف المواعيد حسب نوع العمل",
+  "deadline": "2027-02-15",
+  "deadlineLabel": "مواعيد متعددة: القصير وأفلام التخرج 15 فبراير؛ الطويل والأعمال الغامرة 15 مارس",
   "location": "آنسي، فرنسا",
   "entryFee": "راجع رسوم كل فئة على الموقع الرسمي",
   "awardOrFunding": "أكبر مهرجان تحريك في العالم + سوق Mifa",
@@ -2400,7 +2400,7 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.annecyfestival.com/en/take-part/submit-film",
   "url": "https://www.annecyfestival.com/en/take-part/submit-film",
-  "deadlineType": "unknown",
+  "deadlineType": "multiple",
   "lastVerified": "2026-12-27",
   "verificationSource": "https://www.annecyfestival.com/en/take-part/submit-film",
   "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
