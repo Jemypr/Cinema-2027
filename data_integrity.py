@@ -10,7 +10,7 @@ VERIFICATION_STATUSES = {"verified", "partially_verified", "unverified", "verifi
 FIELD_NAMES = {"deadline", "opens", "deadlineType", "entryFee", "awardOrFunding", "eligibility", "requirements", "location", "categories", "isFree", "half", "stages"}
 DEADLINE_TYPES = {"fixed", "rolling", "multiple", "not_announced", "unknown"}
 REQUIRED_FIELDS = {"id", "type", "title", "opportunityStatus", "verificationStatus", "fieldVerification", "deadlineType", "lastVerified", "verificationSource", "verificationNotes"}
-ISO_DATE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _valid_date(value):
