@@ -100,18 +100,18 @@ window.ITEMS = [
   "id": "asff",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AlexandriaShortFilmFestival-egypt",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AlexandriaShortFilmFestival-egypt",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -119,9 +119,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AlexandriaShortFilmFestival-egypt",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -171,8 +171,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "مهرجان الإسكندرية للفيلم القصير (ASFF — د. 13)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-01-20",
+  "deadlineLabel": "الموعد الممتد: 20 يناير 2027",
   "location": "الإسكندرية، مصر",
   "entryFee": "برسوم تقديم (تبدأ من 11$ سابقاً — راجع المنصة للفترة الممددة)",
   "awardOrFunding": "مؤهل للأوسكار (جائزة هيباتيا للأفلام الروائية القصيرة)",
@@ -186,28 +186,28 @@ window.ITEMS = [
   "email": "Info@Alex-sff.com",
   "officialSite": "https://alex-sff.com/",
   "url": "https://alex-sff.com/film-submission/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-01 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسكندرية، مصر (10–15 أبريل 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://filmfreeway.com/AlexandriaShortFilmFestival-egypt",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-01-20 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
   "id": "cannes-cinef",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -215,9 +215,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -267,8 +267,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "مهرجان كان — La Cinef (أفلام معاهد السينما)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-02-15",
+  "deadlineLabel": "آخر موعد: 15 فبراير 2027",
   "location": "كان، فرنسا",
   "entryFee": "تُراجع على الموقع الرسمي عند التقديم",
   "awardOrFunding": "منح للفائزين: €15,000 أول | €11,000 ثانٍ | €7,500 ثالث",
@@ -282,23 +282,23 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.festival-cannes.com/en/",
   "url": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-02-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-02-15 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
   "id": "ismailia",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://ismailiafilmfest.com/ismailia2027/20261202_En.aspx",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
     "status": "unverified",
@@ -364,7 +364,7 @@ window.ITEMS = [
   "isFree": true,
   "title": "مهرجان الإسماعيلية الدولي (الدورة 27)",
   "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadlineLabel": "التقديم مفتوح حتى نهاية فبراير 2027 — اليوم المحدد غير معلن",
   "location": "الإسماعيلية، مصر",
   "entryFee": "مجاني بالكامل (0$)",
   "awardOrFunding": "أفضل فيلم: $3,000 + تمثال | لجنة التحكيم: $2,000 لكل مسابقة",
@@ -379,27 +379,27 @@ window.ITEMS = [
   "officialSite": "https://ismailiafilmfest.com/",
   "url": "https://forms.gle/wff1BfAz8kkBFw6n6",
   "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-02-28 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسماعيلية، مصر (23–29 أبريل 2027) (غير متحقق).",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://ismailiafilmfest.com/ismailia2027/20261202_En.aspx",
+  "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
   "id": "alternativa",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://alternativa.film/festival/open-call-2027/",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://alternativa.film/festival/open-call-2027/",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -407,9 +407,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://alternativa.film/festival/open-call-2027/",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -459,8 +459,8 @@ window.ITEMS = [
   },
   "isFree": true,
   "title": "مهرجان ألترناتيفا السينمائي (الدورة 4)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-03-01",
+  "deadlineLabel": "آخر موعد: 1 مارس 2027",
   "location": "إفريقيا",
   "entryFee": "مجاني بالكامل (0$)",
   "awardOrFunding": "مجموع جوائز $120,000 موزعة على 7 فئات أثر اجتماعي",
@@ -474,10 +474,10 @@ window.ITEMS = [
   "email": "info@alternativa.film",
   "officialSite": "https://alternativa.film/",
   "url": "https://alternativa.film/festival/open-call-2027/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-03-01؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://alternativa.film/festival/open-call-2027/",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://alternativa.film/festival/open-call-2027/",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-03-01 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -580,18 +580,18 @@ window.ITEMS = [
   "id": "dfi-spring",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.dohafilm.com/en/funding-industry/funding/grants",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.dohafilm.com/en/funding-industry/funding/grants",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -599,9 +599,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.dohafilm.com/en/funding-industry/funding/grants",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -651,8 +651,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "منح مؤسسة الدوحة للأفلام (DFI) — ربيع 2027",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-01-06",
+  "deadlineLabel": "آخر موعد: 6 يناير 2027، الساعة 5 مساءً بتوقيت GMT+3",
   "location": "أونلاين / الدوحة",
   "entryFee": "لا توجد رسوم معلنة (استمارة أونلاين)",
   "awardOrFunding": "حتى $15,000 لإنتاج القصير الروائي (تختلف حسب الفئة)",
@@ -666,28 +666,28 @@ window.ITEMS = [
   "email": "grants@dohafilminstitute.com",
   "officialSite": "https://www.dohafilm.com/en/",
   "url": "https://www.dohafilm.com/en/funding-industry/funding/grants",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-06. اقترح Gemini موعداً 2027-01-06؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.dohafilm.com/en/funding-industry/funding/grants",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.dohafilm.com/en/funding-industry/funding/grants",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-01-06 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
   "id": "maff-fund",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/maff-short-development-fund/",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/maff-short-development-fund/",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -695,9 +695,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/maff-short-development-fund/",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -747,8 +747,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "صندوق مالمو لتطوير الأفلام القصيرة (MID 2027)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-01-15",
+  "deadlineLabel": "آخر موعد: 15 يناير 2027",
   "location": "أيام مالمو لصناعة السينما، السويد",
   "entryFee": "بدون رسوم تقديم معلنة",
   "awardOrFunding": "جوائز تطوير بدعم Film i Skåne + دعوة عرض في مالمو",
@@ -762,10 +762,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.maffswe.com/",
   "url": "https://www.maffswe.com/maff-short-development-fund/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "لا يوجد موعد حالي (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.maffswe.com/maff-short-development-fund/",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-01-15 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -1060,13 +1060,13 @@ window.ITEMS = [
   "id": "afac-doc",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "upcoming",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.arabculturefund.org/program/3",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
     "status": "unverified",
@@ -1074,9 +1074,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "opens": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.arabculturefund.org/program/3",
+    "verifiedAt": "2026-12-27"
    },
    "deadlineType": {
     "status": "unverified",
@@ -1132,7 +1132,7 @@ window.ITEMS = [
   "isFree": false,
   "title": "منح آفاق (AFAC) — الوثائقي والسينما الروائية",
   "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadlineLabel": "يفتح التقديم في 1 أبريل 2027",
   "location": "أونلاين / بيروت (5م GMT+3)",
   "entryFee": "بدون رسوم تقديم (أونلاين فقط)",
   "awardOrFunding": "تطوير: $10,000 | إنتاج: $50,000 | بعد الإنتاج: $25,000",
@@ -1147,10 +1147,10 @@ window.ITEMS = [
   "officialSite": "https://www.arabculturefund.org/",
   "url": "https://www.arabculturefund.org/program/1",
   "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-03-19؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.arabculturefund.org/program/1",
-  "opens": null
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.arabculturefund.org/program/3",
+  "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
+  "opens": "2027-04-01"
  },
  {
   "id": "medfest-egypt",
@@ -1252,18 +1252,18 @@ window.ITEMS = [
   "id": "mawred-grants",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "closed",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -1271,9 +1271,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -1323,8 +1323,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "منح الإنتاج — المورد الثقافي (Culture Resource)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2026-10-19",
+  "deadlineLabel": "انتهى التقديم في 19 أكتوبر 2026",
   "location": "أونلاين / المنطقة العربية والشتات",
   "entryFee": "بدون رسوم تقديم معلنة",
   "awardOrFunding": "حتى €13,000 لمشاريع السينما الجديدة",
@@ -1338,10 +1338,10 @@ window.ITEMS = [
   "email": "awards@mawred.org",
   "officialSite": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
   "url": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2026-10-19 (غير متحقق). الحالة السابقة: closed (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://mawred.org/artistic-creativity/production-awards/?lang=en",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2026-10-19 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -1830,18 +1830,18 @@ window.ITEMS = [
   "id": "amman",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AmmanFilm",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AmmanFilm",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -1849,9 +1849,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AmmanFilm",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -1904,8 +1904,8 @@ window.ITEMS = [
    "completed"
   ],
   "title": "مهرجان عمّان السينمائي الدولي — أول فيلم",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-03-06",
+  "deadlineLabel": "آخر موعد: 6 مارس 2027",
   "location": "عمّان، الأردن",
   "entryFee": "راجع FilmFreeway",
   "awardOrFunding": "مسابقات للأعمال الأولى العربية والدولية",
@@ -1918,10 +1918,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://aiff.jo/",
   "url": "https://filmfreeway.com/AmmanFilm",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-03-06 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: عمّان، الأردن (5–13 يوليو 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://filmfreeway.com/AmmanFilm",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد النهائي 2027-03-06 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -2219,13 +2219,13 @@ window.ITEMS = [
   "id": "wcf-berlinale",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "upcoming",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.berlinale.de/en/wcf/home/welcome.html",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
     "status": "unverified",
@@ -2233,9 +2233,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "opens": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.berlinale.de/en/wcf/home/welcome.html",
+    "verifiedAt": "2026-12-27"
    },
    "deadlineType": {
     "status": "unverified",
@@ -2291,7 +2291,7 @@ window.ITEMS = [
   "isFree": false,
   "title": "صندوق السينما العالمية — برلينالة (World Cinema Fund)",
   "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadlineLabel": "يفتح التقديم في 9 فبراير 2027",
   "location": "برلين، ألمانيا / أونلاين",
   "entryFee": "راجع شروط كل دورة عند فتح الاستمارة",
   "awardOrFunding": "دعم الإنتاج وما بعد الإنتاج للأفلام من الشرق الأوسط وإفريقيا",
@@ -2305,22 +2305,22 @@ window.ITEMS = [
   "officialSite": "https://www.berlinale.de/en/wcf/home/welcome.html",
   "url": "https://www.berlinale.de/en/wcf/home/welcome.html",
   "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-02-09 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.berlinale.de/en/wcf/home/welcome.html",
+  "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
+  "opens": "2027-02-09"
  },
  {
   "id": "annecy-2027",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.annecyfestival.com/en/take-part/submit-film",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
     "status": "unverified",
@@ -2386,7 +2386,7 @@ window.ITEMS = [
   "isFree": false,
   "title": "مهرجان آنسي الدولي لأفلام التحريك 2027 — فرنسا",
   "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadlineLabel": "التقديم مفتوح — تختلف المواعيد حسب نوع العمل",
   "location": "آنسي، فرنسا",
   "entryFee": "راجع رسوم كل فئة على الموقع الرسمي",
   "awardOrFunding": "أكبر مهرجان تحريك في العالم + سوق Mifa",
@@ -2401,9 +2401,9 @@ window.ITEMS = [
   "officialSite": "https://www.annecyfestival.com/en/take-part/submit-film",
   "url": "https://www.annecyfestival.com/en/take-part/submit-film",
   "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-02-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.annecyfestival.com/en/take-part/submit-film",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.annecyfestival.com/en/take-part/submit-film",
+  "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -2908,13 +2908,13 @@ window.ITEMS = [
   "id": "lafabrique-cinema",
   "type": "grant",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "closed",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.institutfrancais.com/fr/programme/aide-projet/fabrique-cinema",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
     "status": "unverified",
@@ -2985,7 +2985,7 @@ window.ITEMS = [
   ],
   "title": "برنامج La Fabrique Cinéma (المعهد الفرنسي × كان)",
   "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadlineLabel": "أُغلق التقديم لدورة 2027 بعد اكتمال 180 طلباً",
   "location": "مهرجان كان / سوق Marché du Film، فرنسا",
   "entryFee": "مجاني بالكامل (مع تغطية سفر وإقامة المختارين)",
   "awardOrFunding": "إرشاد فردي + عرض المشروع في سوق كان + تغطية السفر والإقامة",
@@ -2999,9 +2999,9 @@ window.ITEMS = [
   "officialSite": "https://www.institutfrancais.com/en/programme/consulting-and-expertise/fabrique-cinema",
   "url": "https://www.institutfrancais.com/en/programme/consulting-and-expertise/fabrique-cinema",
   "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-09-29 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.institutfrancais.com/fr/programme/aide-projet/fabrique-cinema",
+  "verificationNotes": "تم التحقق من حالة التقديم من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
