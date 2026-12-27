@@ -29,6 +29,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -120,6 +125,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -211,6 +221,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -302,6 +317,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -393,6 +413,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -484,6 +509,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -575,6 +605,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -666,6 +701,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -757,6 +797,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -848,6 +893,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -939,6 +989,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1030,6 +1085,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1121,6 +1181,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1212,6 +1277,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1302,6 +1372,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1392,6 +1467,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1484,6 +1564,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1576,6 +1661,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1668,6 +1758,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1761,6 +1856,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1853,6 +1953,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -1947,6 +2052,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2038,6 +2148,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2128,6 +2243,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2219,6 +2339,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2310,6 +2435,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2406,6 +2536,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2500,6 +2635,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2596,6 +2736,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2692,6 +2837,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2787,6 +2937,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2883,6 +3038,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
@@ -2977,6 +3137,11 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
    "deadline": {
     "status": "unverified",
     "sourceUrl": null,
