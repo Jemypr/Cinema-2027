@@ -25,7 +25,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2026-12-30 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: مالمو، السويد (23–29 أبريل 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "asff",
@@ -52,7 +116,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-15 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسكندرية، مصر (10–15 أبريل 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "cannes-cinef",
@@ -79,7 +207,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-02-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "ismailia",
@@ -106,7 +298,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-02-28 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسماعيلية، مصر (23–29 أبريل 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "alternativa",
@@ -133,7 +389,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-03-01؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://alternativa.film/festival/open-call-2027/",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "aswan",
@@ -160,7 +480,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2026-12-20 (غير متحقق). الحالة السابقة: closed (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: أسوان، مصر (16–21 أبريل 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "dfi-spring",
@@ -187,7 +571,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-01-06؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.dohafilm.com/en/funding-industry/funding/grants",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "maff-fund",
@@ -214,7 +662,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-15 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "idfa-europe",
@@ -241,7 +753,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-01-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "idfa-classic",
@@ -268,7 +844,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-02-10؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://professionals.idfa.nl/stories/idfa-bertha-fund-ibf-classic-2027/",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "redsea-fund",
@@ -295,7 +935,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-01-27؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://redseafilmfest.com/en/red-sea-fund/",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "afac-doc",
@@ -322,7 +1026,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-03-19؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.arabculturefund.org/program/1",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "medfest-egypt",
@@ -349,7 +1117,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-02-28 (غير متحقق). تاريخ الفتح السابق في الملف: 2027-01-17 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: القاهرة، مصر (8–12 سبتمبر 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "mawred-grants",
@@ -376,7 +1208,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2026-10-19 (غير متحقق). الحالة السابقة: closed (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "cinegouna",
@@ -402,7 +1298,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-06-30 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "hotdocs-2027",
@@ -428,7 +1388,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-04 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: تورونتو، كندا (23 أبريل – 2 مايو 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "aanm-aff",
@@ -456,7 +1480,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-10 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: ديربورن، أمريكا + أونلاين (11–16 مايو 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "krakow",
@@ -484,7 +1572,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-31 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: كراكوف، بولندا (30 مايو – 6 يونيو 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "palmsprings",
@@ -512,7 +1664,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-02-07 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: كاليفورنيا، أمريكا (22–28 يونيو 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "amman",
@@ -541,7 +1757,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-03-06 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: عمّان، الأردن (5–13 يوليو 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "locarno-pardi",
@@ -569,7 +1849,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-04-22 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: لوكارنو، سويسرا (4–14 أغسطس 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "sharjah-sfp",
@@ -599,7 +1943,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-05-28 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "oberhausen-2027",
@@ -626,7 +2034,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-01-18 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "wcf-berlinale",
@@ -652,7 +2124,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-02-09 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "annecy-2027",
@@ -679,7 +2215,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "اقترح Gemini موعداً 2027-02-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.annecyfestival.com/en/take-part/submit-film",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "hbf-iffr",
@@ -706,7 +2306,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-04-02 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "sundance-doc-fund",
@@ -738,7 +2402,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-06-01 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "hurghada-2027",
@@ -768,7 +2496,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-07-15 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الغردقة، مصر (متوقع سبتمبر 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "ciff-2027",
@@ -800,7 +2592,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-08-01 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: القاهرة، مصر (متوقع منتصف نوفمبر 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "marrakech-atlas",
@@ -832,7 +2688,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-08-31 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: مراكش، المغرب (نوفمبر 2027) (غير متحقق).",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "lafabrique-cinema",
@@ -863,7 +2783,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-09-29 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "carthage-jcc",
@@ -895,7 +2879,71 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-09-22 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  },
  {
   "id": "cairo-shorts",
@@ -925,6 +2973,70 @@ window.ITEMS = [
   "lastVerified": null,
   "verificationSource": null,
   "verificationNotes": "الموعد السابق في الملف: 2027-10-15 (غير متحقق). الحالة السابقة: soon (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
-  "opens": null
+  "opens": null,
+  "opportunityStatus": "unknown",
+  "verificationStatus": "unverified",
+  "fieldVerification": {
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
+  }
  }
 ];
