@@ -851,7 +851,8 @@
       function getOpportunityStatus(item) {
         const validStatuses = ['open', 'upcoming', 'closed', 'not_announced', 'unknown'];
         const status = item.opportunityStatus || (item.status === 'under_review' ? 'unknown' : item.status);
-        return validStatuses.includes(status) ? status : 'unknown';
+        if (!validStatuses.includes(status) || status === 'unknown') return 'unknown';
+        return isFieldVerified(item, 'opportunityStatus') ? status : 'unknown';
       }
 
       function getVerificationStatus(item) {
@@ -1093,7 +1094,7 @@
               </div>
 
               <div class="card-meta">
-                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}<small class="field-evidence">${getFieldVerificationLabel(item, dateEvidenceField)}</small>${getFieldEvidenceMarkup(item, dateEvidenceField)}</span></div>
+                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}<small class="field-evidence">حالة الدورة: ${getFieldVerificationLabel(item, 'opportunityStatus')}</small>${getFieldEvidenceMarkup(item, 'opportunityStatus')}<small class="field-evidence">الموعد: ${getFieldVerificationLabel(item, dateEvidenceField)}</small>${getFieldEvidenceMarkup(item, dateEvidenceField)}</span></div>
                 <div class="meta-row"><span class="meta-label">المكان — ${getFieldVerificationLabel(item, 'location')}:</span><span>${escapeHtml(item.location)}${getFieldEvidenceMarkup(item, 'location')}</span></div>
                 <div class="meta-row"><span class="meta-label">الفئات — ${getFieldVerificationLabel(item, 'categories')}:</span><span>${escapeHtml(item.categories)}${getFieldEvidenceMarkup(item, 'categories')}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
