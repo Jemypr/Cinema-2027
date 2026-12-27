@@ -3,33 +3,85 @@ window.ITEMS = [
  {
   "id": "maff-fest",
   "type": "festival",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "verified",
+    "sourceUrl": "https://www.maffswe.com/submit/",
+    "verifiedAt": "2026-12-27"
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": true,
   "title": "مهرجان مالمو للسينما العربية (MAFF) 2027",
-  "deadline": null,
+  "deadline": "2026-12-30",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "مالمو، السويد",
-  "entryFee": "مجاني بالكامل (0$)",
+  "entryFee": "مجاني — بدون رسوم تقديم",
   "awardOrFunding": "شهادات وجوائز مسابقات رسمية (بدون رسوم عرض)",
   "categories": "روائي ووثائقي طويل (>70 ق) وقصير (<70 ق)",
-  "eligibility": "إنتاج 2026 أو 2027، وعرض أول داخل السويد.",
+  "eligibility": "إنتاج 2026 أو 2027، ترجمة إنجليزية أو سويدية، ولم يُعرض في السويد من قبل.",
   "requirements": [
    "ترجمة إنجليزية أو سويدية مدمجة أو مصاحبة.",
    "رابط مشاهدة أونلاين خاص فقط (روابط التحميل غير مقبولة).",
@@ -38,10 +90,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.maffswe.com/",
   "url": "https://www.maffswe.com/submit/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2026-12-30 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: مالمو، السويد (23–29 أبريل 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.maffswe.com/submit/",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
@@ -51,19 +103,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "مهرجان الإسكندرية للفيلم القصير (ASFF — د. 13)",
@@ -85,7 +189,7 @@ window.ITEMS = [
   "deadlineType": "unknown",
   "lastVerified": null,
   "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-15 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسكندرية، مصر (10–15 أبريل 2027) (غير متحقق).",
+  "verificationNotes": "الموعد السابق في الملف: 2027-01-01 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: الإسكندرية، مصر (10–15 أبريل 2027) (غير متحقق).",
   "opens": null
  },
  {
@@ -95,19 +199,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "مهرجان كان — La Cinef (أفلام معاهد السينما)",
@@ -139,19 +295,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": true,
   "title": "مهرجان الإسماعيلية الدولي (الدورة 27)",
@@ -183,19 +391,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": true,
   "title": "مهرجان ألترناتيفا السينمائي (الدورة 4)",
@@ -227,19 +487,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "مهرجان أسوان الدولي لأفلام المرأة (د. 11)",
@@ -271,19 +583,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "منح مؤسسة الدوحة للأفلام (DFI) — ربيع 2027",
@@ -305,7 +669,7 @@ window.ITEMS = [
   "deadlineType": "unknown",
   "lastVerified": null,
   "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-01-06؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.dohafilm.com/en/funding-industry/funding/grants",
+  "verificationNotes": "الموعد السابق في الملف: 2027-01-06. اقترح Gemini موعداً 2027-01-06؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://www.dohafilm.com/en/funding-industry/funding/grants",
   "opens": null
  },
  {
@@ -315,19 +679,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق مالمو لتطوير الأفلام القصيرة (MID 2027)",
@@ -349,39 +765,91 @@ window.ITEMS = [
   "deadlineType": "unknown",
   "lastVerified": null,
   "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-15 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
+  "verificationNotes": "لا يوجد موعد حالي (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
   "opens": null
  },
  {
   "id": "idfa-europe",
   "type": "grant",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+    "verifiedAt": "2026-12-27"
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق IDFA Bertha Fund — IBF Europe",
-  "deadline": null,
+  "deadline": "2027-01-15",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "أونلاين / هولندا (MyIDFA)",
   "entryFee": "بدون رسوم تقديم معلنة",
   "awardOrFunding": "دعم حتى €40,000 لكل مشروع وثائقي طويل",
   "categories": "ما بعد الإنتاج (بين المونتاج وRough Cut)",
-  "eligibility": "يُقدَّم الطلب عبر المنتج الأوروبي الشريك (أقلية) بمشاركة مخرج من دول مؤهلة بينها مصر.",
+  "eligibility": "مخرج من دولة في قائمة IBF Europe، والمشروع إنتاج مشترك دولي يقدّمه منتج أوروبي شريك.",
   "requirements": [
    "التمويل مدعوم من برنامج Creative Europe MEDIA.",
    "يُشترط التسليم النهائي للفيلم بحلول ديسمبر 2027.",
@@ -390,37 +858,89 @@ window.ITEMS = [
   "email": "idfaberthafund@idfa.nl",
   "officialSite": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
   "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-01-15؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
   "id": "idfa-classic",
   "type": "grant",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-classic/",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-classic/",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://professionals.idfa.nl/training-funding/funding/ibf-classic/",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق IDFA Bertha Fund — IBF Classic 2027",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-02-10",
+  "deadlineLabel": "10 فبراير 2027",
   "location": "أونلاين / هولندا (MyIDFA)",
   "entryFee": "بدون رسوم تقديم معلنة",
   "awardOrFunding": "تطوير: حتى €7,500 | إنتاج/بعد الإنتاج: حتى €25,000",
@@ -433,11 +953,11 @@ window.ITEMS = [
   ],
   "email": "",
   "officialSite": "https://professionals.idfa.nl/training-funding/funding/about-the-idfa-bertha-fund/",
-  "url": "https://professionals.idfa.nl/stories/idfa-bertha-fund-ibf-classic-2027/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "اقترح Gemini موعداً 2027-02-10؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: https://professionals.idfa.nl/stories/idfa-bertha-fund-ibf-classic-2027/",
+  "url": "https://professionals.idfa.nl/training-funding/funding/ibf-classic/",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://professionals.idfa.nl/training-funding/funding/ibf-classic/",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
@@ -447,19 +967,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق البحر الأحمر (Red Sea Fund)",
@@ -491,19 +1063,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "منح آفاق (AFAC) — الوثائقي والسينما الروائية",
@@ -535,19 +1159,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": true,
   "title": "مهرجان ميدفست مصر — الدورة 9 (Medfest Egypt)",
@@ -579,19 +1255,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "منح الإنتاج — المورد الثقافي (Culture Resource)",
@@ -623,19 +1351,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "سيني جونة (CineGouna Funding & Emerge) — مصر",
@@ -662,30 +1442,82 @@ window.ITEMS = [
  {
   "id": "hotdocs-2027",
   "type": "festival",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://hotdocs.ca/industry/submit-a-film",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://hotdocs.ca/industry/submit-a-film",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://hotdocs.ca/industry/submit-a-film",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "verified",
+    "sourceUrl": "https://hotdocs.ca/industry/submit-a-film",
+    "verifiedAt": "2026-12-27"
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "مهرجان هوت دوكس للوثائقي (Hot Docs 2027) — كندا",
-  "deadline": null,
+  "deadline": "2027-01-04",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "تورونتو، كندا",
-  "entryFee": "قصير (≤40 ق): $70 | متوسط/طويل (≥41 ق): $165",
+  "entryFee": "الموعد المتأخر: قصير $70 | طويل $165",
   "awardOrFunding": "منصة وسوق دولية كبرى للوثائقي (26–29 أبريل 2027)",
   "categories": "وثائقي قصير (1–40 ق)، متوسط (41–65 ق)، طويل (66+ ق)، ومسلسلات",
   "eligibility": "مفتوح للوثائقيات من جميع دول العالم.",
@@ -696,39 +1528,91 @@ window.ITEMS = [
   "email": "submissions@hotdocs.ca",
   "officialSite": "https://hotdocs.ca/industry/submit",
   "url": "https://hotdocs.ca/industry/submit-a-film",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-04 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: تورونتو، كندا (23 أبريل – 2 مايو 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://hotdocs.ca/industry/submit-a-film",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
   "id": "aanm-aff",
   "type": "festival",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://arabamericanmuseum.org/arab-film-festival/",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://arabamericanmuseum.org/arab-film-festival/",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://arabamericanmuseum.org/arab-film-festival/",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
    "completed"
   ],
   "title": "مهرجان الفيلم العربي — المتحف العربي الأمريكي 2027",
-  "deadline": null,
+  "deadline": "2027-01-10",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "ديربورن، أمريكا + أونلاين",
   "entryFee": "راجع FilmFreeway",
@@ -741,10 +1625,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://arabamericanmuseum.org/arab-film-festival/",
   "url": "https://arabamericanmuseum.org/arab-film-festival/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-10 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: ديربورن، أمريكا + أونلاين (11–16 مايو 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://arabamericanmuseum.org/arab-film-festival/",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
@@ -754,19 +1638,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
@@ -795,46 +1731,99 @@ window.ITEMS = [
  {
   "id": "palmsprings",
   "type": "festival",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "requirements": {
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+    "verifiedAt": "2026-12-27"
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
    "completed"
   ],
   "title": "بالم سبرينجز للفيلم القصير (ShortFest د. 33)",
-  "deadline": null,
+  "deadline": "2027-02-07",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "كاليفورنيا، أمريكا",
-  "entryFee": "$60 حتى 31 ديسمبر ثم $70",
+  "entryFee": "حتى 31 ديسمبر: $60 (طلبة $55) | متأخر حتى 7 فبراير: $70 (طلبة $65)",
   "awardOrFunding": "مؤهل للأوسكار وBAFTA + جوائز للطلبة",
   "categories": "قصير حتى 40 ق (روائي، وثائقي، تحريك)",
-  "eligibility": "أفلام منجزة في 2026 أو 2027؛ فئة طلبة لمن كان مقيداً وقت صنع الفيلم.",
+  "eligibility": "إنتاج 2026 أو 2027، حتى 40 دقيقة، ولا يشترط عرضاً أول. فئة الطلبة لمن كان مقيداً وقت صنع الفيلم.",
   "requirements": [
-   "التقديم عبر FilmFreeway برابط مشاهدة."
+   "ترجمة إنجليزية للأفلام بغير الإنجليزية.",
+   "التقديم عبر FilmFreeway، ونسخة DCP عند القبول."
   ],
   "email": "",
   "officialSite": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
   "url": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-02-07 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: كاليفورنيا، أمريكا (22–28 يونيو 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://filmfreeway.com/PalmSpringsInternationalShortFest",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
@@ -844,19 +1833,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
@@ -890,19 +1931,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
@@ -935,19 +2028,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "stages": [
@@ -978,27 +2123,79 @@ window.ITEMS = [
  {
   "id": "oberhausen-2027",
   "type": "festival",
-  "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "status": "open",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "verified",
+    "sourceUrl": "https://kurzfilmtage.de/en/festival/submission/",
+    "verifiedAt": "2026-12-27"
+   },
+   "deadline": {
+    "status": "verified",
+    "sourceUrl": "https://kurzfilmtage.de/en/festival/submission/",
+    "verifiedAt": "2026-12-27"
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "verified",
+    "sourceUrl": "https://kurzfilmtage.de/en/festival/submission/",
+    "verifiedAt": "2026-12-27"
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "verified",
+    "sourceUrl": "https://kurzfilmtage.de/en/festival/submission/",
+    "verifiedAt": "2026-12-27"
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": true,
   "title": "مهرجان أوبرهاوزن للأفلام القصيرة (د. 73) — ألمانيا",
-  "deadline": null,
+  "deadline": "2027-01-18",
   "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
   "location": "أوبرهاوزن، ألمانيا",
   "entryFee": "مجاني لأول 5 أفلام لكل متقدم (€20 بعد الفيلم الخامس)",
@@ -1006,17 +2203,16 @@ window.ITEMS = [
   "categories": "المسابقة الدولية (حتى 35 دقيقة) — تجريبي، روائي، وثائقي، تحريك",
   "eligibility": "إنتاج بعد 1 يناير 2026 مع اشتراط عرض أول في ألمانيا للمسابقة الدولية.",
   "requirements": [
-   "التقديم عبر استمارة الموقع الرسمي فقط مع رابط مشاهدة.",
-   "صيغ العرض المقبولة: 35mm / 16mm / Super 8 / DCP.",
-   "إعلان النتائج منتصف مارس 2027 عبر البريد الإلكتروني."
+   "المسابقة الدولية: يشترط أول عرض مهرجاني في ألمانيا.",
+   "اقرأ اللائحة قبل التقديم."
   ],
   "email": "",
   "officialSite": "https://www.kurzfilmtage.de/en/festival/submission/",
   "url": "https://www.kurzfilmtage.de/en/festival/submission/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-18 (غير متحقق). الحالة السابقة: urgent (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً.",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://kurzfilmtage.de/en/festival/submission/",
+  "verificationNotes": "تم التحقق من الحالة والموعد من صفحة الجهة؛ باقي الحقول حسب ما هو موثق لكل حقل.",
   "opens": null
  },
  {
@@ -1026,19 +2222,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق السينما العالمية — برلينالة (World Cinema Fund)",
@@ -1069,19 +2317,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "مهرجان آنسي الدولي لأفلام التحريك 2027 — فرنسا",
@@ -1113,19 +2413,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "title": "صندوق هيوبرت بالز — مهرجان روتردام (HBF / IFFR)",
@@ -1157,19 +2509,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1206,19 +2610,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1253,19 +2709,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1302,19 +2810,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1351,19 +2911,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1399,19 +3011,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",
@@ -1448,19 +3112,71 @@ window.ITEMS = [
   "opportunityStatus": "unknown",
   "verificationStatus": "unverified",
   "fieldVerification": {
-   "opportunityStatus": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadline": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "opens": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "deadlineType": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "entryFee": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "awardOrFunding": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "eligibility": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "requirements": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "location": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "categories": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "isFree": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "half": {"status": "unverified", "sourceUrl": null, "verifiedAt": null},
-   "stages": {"status": "unverified", "sourceUrl": null, "verifiedAt": null}
+   "opportunityStatus": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadline": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "opens": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "deadlineType": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "entryFee": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "awardOrFunding": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "eligibility": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "requirements": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "location": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "categories": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "isFree": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "half": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   },
+   "stages": {
+    "status": "unverified",
+    "sourceUrl": null,
+    "verifiedAt": null
+   }
   },
   "isFree": false,
   "half": "h2",

@@ -635,7 +635,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-num gold" id="statSites">0</div>
-            <div class="stat-label">نطاقات مواقع مسجلة</div>
+            <div class="stat-label">مواقع</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="statTracked">0</div>
@@ -657,7 +657,7 @@
         <button type="button" class="tab-btn" data-tab="free">مجاني <span class="tab-count" id="cFree">0</span></button>
         <button type="button" class="tab-btn" data-tab="saved">قائمتي <span class="tab-count" id="cSaved">0</span></button>
         <button type="button" class="tab-btn" data-tab="h2">النصف الثاني 2027 <span class="tab-count" id="cH2">0</span></button>
-        <button type="button" class="tab-btn" data-tab="sites">مواقع مسجلة <span class="tab-count" id="cSites">0</span></button>
+        <button type="button" class="tab-btn" data-tab="sites">المواقع <span class="tab-count" id="cSites">0</span></button>
       </div>
       <div class="tabs" id="statusBar" aria-label="تصفية حسب حالة الفرصة">
         <button type="button" class="tab-btn active" data-status="all">كل الحالات</button>
@@ -665,7 +665,7 @@
         <button type="button" class="tab-btn" data-status="upcoming">قريباً</button>
         <button type="button" class="tab-btn" data-status="closed">مغلق بالفعل</button>
         <button type="button" class="tab-btn" data-status="not_announced">لم يُعلن عن الموعد بعد</button>
-        <button type="button" class="tab-btn" data-status="unknown">حالة غير محددة</button>
+        <button type="button" class="tab-btn" data-status="unknown">غير مؤكد</button>
       </div>
       <div class="stage-row" id="stageBar">
         <span class="stage-label">مرحلة مشروعك:</span>
@@ -849,6 +849,7 @@
       }
 
       function getOpportunityStatus(item) {
+        if (item.opportunityStatus === 'open' && item.deadline && daysLeft(item.deadline) < 0) return 'closed';
         const validStatuses = ['open', 'upcoming', 'closed', 'not_announced', 'unknown'];
         const status = item.opportunityStatus || (item.status === 'under_review' ? 'unknown' : item.status);
         if (!validStatuses.includes(status) || status === 'unknown') return 'unknown';
@@ -900,6 +901,15 @@
         return { cls, label };
       }
 
+      function daysLeft(d) {
+        return Math.round((new Date(d + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
+      }
+
+      function countdownText(d) {
+        const n = daysLeft(d);
+        return n === 0 ? 'آخر يوم!' : `متبقي ${n} يوم`;
+      }
+
       function getStatusDateInfo(item) {
         const status = getOpportunityStatus(item);
         if (status === 'closed') {
@@ -916,9 +926,11 @@
             return { label: 'حالة التقديم', value: 'مفتوح — التقديم مستمر دون موعد نهائي ثابت' };
           }
           return { label: 'حالة التقديم', value: isFieldVerified(item, 'deadline') && item.deadline
-            ? `مفتوح — آخر موعد ${item.deadline}` : 'مفتوح — الموعد النهائي غير متحقق' };
+            ? `آخر موعد ${item.deadline} — ${countdownText(item.deadline)}` : 'مفتوح — الموعد النهائي غير متحقق' };
         }
-        return { label: 'حالة التقديم', value: 'غير محددة — لم يتم التحقق من حالة الدورة الحالية' };
+        const m = /الموعد السابق في الملف: (\d{4}-\d\d-\d\d)/.exec(item.verificationNotes || '');
+        return { label: 'التقديم', value: m && daysLeft(m[1]) >= 0
+          ? `موعد مبدئي ${m[1]} — ${countdownText(m[1])}` : 'راجع الموعد في الموقع' };
       }
 
       function statusBadgeInfo(status) {
@@ -927,7 +939,7 @@
           upcoming: ['badge-soon', 'قريباً'],
           closed: ['badge-closed', 'مغلق بالفعل'],
           not_announced: ['badge-under-review', 'لم يُعلن عن الموعد بعد'],
-          unknown: ['badge-under-review', 'حالة غير محددة']
+          unknown: ['badge-under-review', 'غير مؤكد']
         };
         const [cls, label] = labels[status] || labels.unknown;
         return { cls, label };
@@ -1068,8 +1080,8 @@
             <article class="card ${status}">
               <div class="card-head">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <span class="badge ${b.cls}">${b.label}</span>
-                  <span class="badge ${verificationBadge.cls}">${verificationBadge.label}</span>
+                  ${status === 'unknown' ? '' : `<span class="badge ${b.cls}">${b.label}</span>`}
+                  <span class="badge ${status === 'unknown' ? 'badge-unverified' : 'badge-open'}">${status === 'unknown' ? 'أكّد من الموقع' : '✓ مؤكد'}</span>
                   <span class="badge ${typeCls}">${typeLabel}</span>
                   ${item.isFree === true && isFieldVerified(item, 'isFree') ? '<span class="badge badge-free">مجاني</span>' : ''}
                   ${isH2(item) ? '<span class="badge badge-soon">خريطة N2</span>'.replace('N2', 'النصف 2') : ''}
@@ -1079,32 +1091,27 @@
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
 
-              <div class="historical-note">بيانات مرجعية مسجلة سابقًا. حالة التحقق والمصدر وتاريخ التحقق موضحة لكل معلومة عند توفرها؛ لا تعتمد على أي معلومة بلا توثيق للدورة الحالية.</div>
               <div class="finance-split">
                 <div class="fin-box fee ${isFieldVerified(item, 'isFree') && item.isFree ? 'is-free' : ''}">
-                  <div class="fin-label">رسوم التقديم — ${getFieldVerificationLabel(item, 'entryFee')}</div>
-                  <div class="fin-value">${escapeHtml(item.entryFee || 'لا توجد معلومة موثقة')}</div>
-                  ${getFieldEvidenceMarkup(item, 'entryFee')}
+                  <div class="fin-label">رسوم التقديم</div>
+                  <div class="fin-value">${escapeHtml(item.entryFee || 'راجع الموقع')}</div>
                 </div>
                 <div class="fin-box award">
-                  <div class="fin-label">${awardTitle} — ${getFieldVerificationLabel(item, 'awardOrFunding')}</div>
-                  <div class="fin-value">${escapeHtml(item.awardOrFunding || 'لا توجد معلومة موثقة')}</div>
-                  ${getFieldEvidenceMarkup(item, 'awardOrFunding')}
+                  <div class="fin-label">${awardTitle}</div>
+                  <div class="fin-value">${escapeHtml(item.awardOrFunding || 'راجع الموقع')}</div>
                 </div>
               </div>
 
               <div class="card-meta">
-                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}<small class="field-evidence">حالة الدورة: ${getFieldVerificationLabel(item, 'opportunityStatus')}</small>${getFieldEvidenceMarkup(item, 'opportunityStatus')}<small class="field-evidence">الموعد: ${getFieldVerificationLabel(item, dateEvidenceField)}</small>${getFieldEvidenceMarkup(item, dateEvidenceField)}</span></div>
-                <div class="meta-row"><span class="meta-label">المكان — ${getFieldVerificationLabel(item, 'location')}:</span><span>${escapeHtml(item.location)}${getFieldEvidenceMarkup(item, 'location')}</span></div>
-                <div class="meta-row"><span class="meta-label">الفئات — ${getFieldVerificationLabel(item, 'categories')}:</span><span>${escapeHtml(item.categories)}${getFieldEvidenceMarkup(item, 'categories')}</span></div>
+                <div class="meta-row"><span class="meta-label">المكان:</span><span>${escapeHtml(item.location)}</span></div>
+                <div class="meta-row"><span class="meta-label">الفئات:</span><span>${escapeHtml(item.categories)}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
-                <div class="meta-row"><span class="meta-label">الأهلية — ${getFieldVerificationLabel(item, 'eligibility')}:</span><span>${escapeHtml(item.eligibility)}${getFieldEvidenceMarkup(item, 'eligibility')}</span></div>
-                ${item.verificationNotes ? `<div class="meta-row"><span class="meta-label">ملاحظة التحقق:</span><span>${escapeHtml(item.verificationNotes)}</span></div>` : ''}
+                <div class="meta-row"><span class="meta-label">الأهلية:</span><span>${escapeHtml(item.eligibility)}</span></div>
+                ${status !== 'unknown' && item.verificationSource ? `<div class="meta-row"><span class="meta-label">المصدر:</span><span><a href="${escapeHtml(item.verificationSource)}" target="_blank" rel="noopener noreferrer">صفحة الجهة</a> — ${escapeHtml(item.lastVerified)}</span></div>` : ''}
               </div>
 
               <div class="card-details ${isOpen ? 'open' : ''}">
-                <strong style="color:var(--muted);">متطلبات وتفاصيل مسجلة سابقًا — ${getFieldVerificationLabel(item, 'requirements')}:</strong>
-                ${getFieldEvidenceMarkup(item, 'requirements')}
+                <strong style="color:var(--muted);">الشروط والمتطلبات:</strong>
                 <ul>
                   ${(item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
                 </ul>
@@ -1122,7 +1129,7 @@
                   </select>
                 </div>
                 <div class="actions-row">
-                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">صفحة مسجلة — تحقق من الدورة الحالية</a>
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">صفحة التقديم</a>
                   ${item.officialSite ? `<a href="${escapeHtml(item.officialSite)}" target="_blank" rel="noopener" class="btn btn-sm">موقع الجهة</a>` : ''}
                   <button type="button" class="btn btn-sm btn-toggle" data-id="${item.id}">${isOpen ? 'إخفاء المتطلبات' : 'الشروط والمتطلبات'}</button>
                   ${item.email ? `<button type="button" class="btn btn-sm btn-copy-email" data-email="${escapeHtml(item.email)}">نسخ الإيميل</button>` : ''}
