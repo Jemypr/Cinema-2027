@@ -1,0 +1,50 @@
+name: Discovery engine tests
+
+on:
+  push:
+    branches:
+      - discovery-engine
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/tests.yml"
+      - "discover.py"
+      - "verify.py"
+      - "search_sources.json"
+      - "tests/**"
+      - "README_DISCOVERY.md"
+      - "VERIFYING_OPPORTUNITIES.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discovery-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Python 3.12 offline tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python files
+        run: python -m py_compile discover.py verify.py tests/test_discover.py tests/test_verify.py
+
+      - name: Validate source configuration
+        run: python -m json.tool search_sources.json
+
+      - name: Run all offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check patch formatting
+        run: git diff --check

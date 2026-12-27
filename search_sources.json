@@ -34,18 +34,20 @@
       "feeds": [],
       "pages": [
         {
-          "name": "Malmö Arab Film Festival submissions",
+          "name": "MAFF film submission page (unverified candidate)",
           "url": "https://www.maffswe.com/submit/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["film", "submission"]
+          "kind": "unverified_page_candidate",
+          "page_type": "submission_page_candidate",
+          "keyword_groups": [["submit", "submission"], ["film", "festival"]]
         },
         {
-          "name": "Alexandria Short Film Festival submissions",
+          "name": "Alexandria Short Film Festival submission page (unverified candidate)",
           "url": "https://alex-sff.com/film-submission/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["film", "submission", "festival"]
+          "kind": "unverified_page_candidate",
+          "page_type": "submission_page_candidate",
+          "keyword_groups": [["submit", "submission"], ["film", "festival"]]
         }
       ]
     },
@@ -61,18 +63,22 @@
       "feeds": [],
       "pages": [
         {
-          "name": "IDFA Bertha Fund",
+          "name": "IDFA Bertha Fund overview (disabled; not an open-call page)",
           "url": "https://professionals.idfa.nl/training-funding/funding/about-the-idfa-bertha-fund/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["fund", "application", "deadline"]
+          "kind": "unverified_page_candidate",
+          "page_type": "institution_or_program_overview",
+          "enabled": false,
+          "keyword_groups": [["deadline"], ["application", "apply"]]
         },
         {
-          "name": "Doha Film Institute",
+          "name": "Doha Film Institute homepage (disabled; general institution page)",
           "url": "https://www.dohafilm.com/en/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["grant", "fund", "film"]
+          "kind": "unverified_page_candidate",
+          "page_type": "institution_homepage",
+          "enabled": false,
+          "keyword_groups": [["open call", "deadline"], ["grant", "fund"]]
         }
       ]
     },
@@ -88,18 +94,21 @@
       "feeds": [],
       "pages": [
         {
-          "name": "Atlas Workshops",
+          "name": "Atlas Workshops homepage (disabled; general program page)",
           "url": "https://atlasateliers.marrakech-festival.com/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["workshop", "call", "project"]
+          "kind": "unverified_page_candidate",
+          "page_type": "program_homepage",
+          "enabled": false,
+          "keyword_groups": [["open call", "deadline"], ["workshop", "project"]]
         },
         {
-          "name": "Hubert Bals Fund deadlines",
+          "name": "Hubert Bals Fund practical deadlines (unverified candidate)",
           "url": "https://iffr.com/en/hubert-bals-fund/hbf-practical-info-deadlines",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["deadline", "application", "fund"]
+          "kind": "unverified_page_candidate",
+          "page_type": "fund_deadlines_page_candidate",
+          "keyword_groups": [["deadline"], ["fund", "application"]]
         }
       ]
     },
@@ -139,11 +148,12 @@
       "feeds": [],
       "pages": [
         {
-          "name": "Cannes La Cinef rules",
+          "name": "Cannes La Cinef rules and submission (unverified candidate)",
           "url": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
           "language": "en",
-          "kind": "official_open_calls",
-          "keywords": ["film", "cinef", "submit"]
+          "kind": "unverified_page_candidate",
+          "page_type": "competition_rules_page_candidate",
+          "keyword_groups": [["cinef"], ["film", "student", "submit"]]
         }
       ]
     },

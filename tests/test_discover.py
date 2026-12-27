@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import socket
 import sys
 import tempfile
 import unittest
@@ -35,7 +36,7 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual(len(config["categories"]), 8)
         self.assertTrue(all(category["feeds"] == [] for category in config["categories"]))
         tasks = discover.build_tasks(config)
-        self.assertEqual(len(tasks), 31)
+        self.assertEqual(len(tasks), 28)
         self.assertEqual(
             {task["search_language"] for task in tasks},
             {"en", "ar", "fr"},
@@ -45,8 +46,17 @@ class DiscoverTests(unittest.TestCase):
             24,
         )
         self.assertEqual(
-            sum(task["source_kind"] == "official_open_calls" for task in tasks),
-            7,
+            sum(task["source_kind"] == "unverified_page_candidate" for task in tasks),
+            4,
+        )
+        self.assertEqual(
+            {task["url"] for task in tasks if task.get("transport") == "html"},
+            {
+                "https://www.maffswe.com/submit/",
+                "https://alex-sff.com/film-submission/",
+                "https://iffr.com/en/hubert-bals-fund/hbf-practical-info-deadlines",
+                "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+            },
         )
 
     def test_parses_rss_and_normalizes_metadata(self):
@@ -93,7 +103,22 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["url"], "https://official.example/call/2027")
         self.assertEqual(records[0]["source_url"], "https://official.example/opportunities")
-        self.assertEqual(records[0]["source_kind"], "official_open_calls")
+        self.assertEqual(records[0]["source_kind"], "unverified_page_candidate")
+
+    def test_open_calls_keyword_groups_require_relevant_terms(self):
+        page = """
+        <a href="/general">Film and festival news</a>
+        <a href="/call">Submit a film to the 2027 festival</a>
+        """
+        records = discover.parse_open_calls_page(
+            page,
+            "https://official.example/opportunities",
+            "festivals",
+            keyword_groups=[["submit", "submission"], ["film", "festival"]],
+        )
+        self.assertEqual([record["url"] for record in records], [
+            "https://official.example/call"
+        ])
 
     def test_deduplicates_tracking_variants_and_merges_provenance(self):
         first = {
@@ -159,10 +184,61 @@ class DiscoverTests(unittest.TestCase):
         with mock.patch.object(
             discover, "fetch_feed", side_effect=urllib.error.URLError("unavailable")
         ):
-            tasks, records, failures = discover.collect(config, max_workers=1)
+            tasks, records, failures, source_results = discover.collect(config, max_workers=1)
         self.assertEqual(len(tasks), 1)
         self.assertEqual(records, [])
         self.assertEqual(failures[0]["url"], "https://bad.example/feed.xml")
+        self.assertEqual(source_results[0]["status"], "failed")
+
+    def test_one_source_failure_does_not_discard_successful_source(self):
+        config = {
+            "max_age_days": 60,
+            "categories": [
+                {
+                    "id": "training",
+                    "feeds": [
+                        {"url": "https://good.example/feed.xml"},
+                        {"url": "https://bad.example/feed.xml"},
+                    ],
+                    "pages": [],
+                }
+            ],
+        }
+        record = {
+            "url": "https://good.example/call",
+            "title": "Film workshop",
+            "category": "training",
+            "query": "",
+            "search_language": "en",
+        }
+
+        def fetch(task):
+            if "bad.example" in task["url"]:
+                raise urllib.error.URLError("unavailable")
+            return [record]
+
+        with mock.patch.object(discover, "fetch_feed", side_effect=fetch):
+            tasks, records, failures, source_results = discover.collect(config, max_workers=2)
+        self.assertEqual(len(tasks), 2)
+        self.assertEqual([item["url"] for item in records], [record["url"]])
+        self.assertEqual(len(failures), 1)
+        self.assertCountEqual(
+            [item["status"] for item in source_results],
+            ["success", "failed"],
+        )
+
+    def test_source_failures_are_classified_by_network_or_parse_error(self):
+        cases = (
+            (urllib.error.HTTPError("https://x", 503, "busy", {}, None), "http"),
+            (urllib.error.URLError(socket.gaierror("no DNS")), "dns"),
+            (urllib.error.URLError(TimeoutError("slow")), "timeout"),
+            (TimeoutError("slow"), "timeout"),
+            (discover.ET.ParseError("bad XML"), "rss_parse"),
+            (ConnectionResetError("reset"), "connection"),
+        )
+        for error, expected in cases:
+            with self.subTest(error=error):
+                self.assertEqual(discover.classify_source_error(error), expected)
 
     def test_cli_saves_failure_report_when_every_source_fails(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -181,7 +257,14 @@ class DiscoverTests(unittest.TestCase):
                 return_value=(
                     [{"url": "https://offline.example/feed"}],
                     [],
-                    [{"url": "https://offline.example/feed", "error": "offline"}],
+                    [
+                        {
+                            "url": "https://offline.example/feed",
+                            "error_type": "connection",
+                            "error": "offline",
+                        }
+                    ],
+                    [{"url": "https://offline.example/feed", "status": "failed"}],
                 ),
             ):
                 self.assertEqual(discover.main(), 1)

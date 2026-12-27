@@ -73,17 +73,42 @@ the allowlist. Google News is always marked `discovery_only`.
 - Google News RSS is a discovery aid, not an official source. Search coverage
   and RSS availability are not guaranteed.
 - The source catalog includes eight film-opportunity categories, 24
-  multilingual Google News queries, and seven institutional pages copied from
-  official-site/submission URLs already present in `data.js`. These pages are
-  tagged as official-open-call candidates, but their current content was not
-  reachable for validation in this environment. No hostname is allowlisted and
-  no page is treated as verified until independently checked. No official
+  multilingual Google News queries, and seven candidate links already present
+  in `data.js`. Two are submission-page candidates (MAFF, Alexandria), one is a
+  fund overview (IDFA), one is a general institute homepage (Doha), two are
+  program/deadline information pages (Atlas Workshops, Hubert Bals Fund), and
+  one is competition rules (La Cinef). IDFA, Doha, and Atlas are disabled
+  because they are not current open-call pages. Four more specific pages remain
+  candidate inputs with required title keyword groups. None of the seven
+  destinations was reachable for live verification in this environment, so
+  none is described as verified, and no hostname is allowlisted. No official
   RSS/Atom feeds have been added yet.
+
+  | Configured URL | Reviewed purpose | Collection status |
+  | --- | --- | --- |
+  | `maffswe.com/submit/` | Candidate film-submission page | Enabled; title must match a submission term and film/festival term |
+  | `alex-sff.com/film-submission/` | Candidate festival-submission page | Enabled; same grouped title filter |
+  | `professionals.idfa.nl/.../about-the-idfa-bertha-fund/` | Fund overview, not a confirmed current call | Disabled |
+  | `dohafilm.com/en/` | Institute homepage, not an open-call page | Disabled |
+  | `atlasateliers.marrakech-festival.com/` | Program homepage, not a confirmed current call | Disabled |
+  | `iffr.com/en/hubert-bals-fund/hbf-practical-info-deadlines` | Fund deadlines/information page, not necessarily an open call | Enabled; title must match deadline and fund/application terms |
+  | `festival-cannes.com/.../la-cinef-rules-and-regulations/` | Competition-rules/submission candidate, not proof a call is open | Enabled; title must match La Cinef and film/student/submit terms |
+
+  The configured locations and institution names are candidates inherited from
+  the current data file; this review did not establish domain ownership or live
+  availability. All seven were untestable from the current environment because
+  outbound DNS resolution failed. Treat workflow results as the first actual
+  network observations, not as advance validation.
 - HTML pages and RSS descriptions may be incomplete. Extracted dates are
   candidates, not verified deadlines; Arabic natural-language dates are not
   reliably parsed.
 - Link reachability is only a transport check. A 403, timeout, redirect, or
   working link does not prove an announcement's authenticity.
+- Verification resolves each hostname and connects to one of those exact
+  public IP addresses, rejecting private, loopback, link-local, reserved, and
+  non-global addresses. Redirect targets are independently resolved and checked
+  before a new connection; only HTTP/HTTPS on ports 80/443 are allowed. This
+  intentionally skips private institutional portals and unusual ports.
 - Egyptian eligibility and application status require explicit evidence and
   human review. The engine does not call Gemini or need `GEMINI_API_KEY`.
 - RSS/Atom parse and network failures are recorded per source so other sources
@@ -96,6 +121,11 @@ the allowlist. Google News is always marked `discovery_only`.
   artifacts likewise depend on GitHub Actions being enabled and the workflow
   being available. The job has read-only repository permissions and never
   creates commits, pull requests, or website updates.
+- The repository's default branch does not yet contain these workflow files.
+  GitHub may therefore not start a `pull_request` workflow until the CI workflow
+  is present on the default branch. A push to `discovery-engine` is configured
+  to run read-only tests and the live source attempt; the dedicated CI workflow
+  also targets PR events.
 
 The existing Gemini integration remains in `update.py` and is unchanged. It is
 not used as source verification and is not part of this experimental discovery

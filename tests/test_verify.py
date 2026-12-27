@@ -1,9 +1,9 @@
 import datetime as dt
 import json
+import socket
 import sys
 import tempfile
 import unittest
-import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -34,6 +34,36 @@ def raw_candidate(**overrides):
     }
     candidate.update(overrides)
     return candidate
+
+
+class FakeResponse:
+    def __init__(self, status=200, headers=None, body=b""):
+        self.status = status
+        self.headers = headers or {}
+        self.body = body
+
+    def getheader(self, name, default=None):
+        return self.headers.get(name, default)
+
+    def read(self, _limit=-1):
+        return self.body
+
+
+class FakeConnection:
+    def __init__(self, response=None, request_error=None):
+        self.response = response or FakeResponse()
+        self.request_error = request_error
+        self.closed = False
+
+    def request(self, *_args, **_kwargs):
+        if self.request_error:
+            raise self.request_error
+
+    def getresponse(self):
+        return self.response
+
+    def close(self):
+        self.closed = True
 
 
 class VerifyTests(unittest.TestCase):
@@ -124,11 +154,115 @@ class VerifyTests(unittest.TestCase):
 
     def test_network_failures_are_reported_as_unreachable(self):
         with mock.patch(
-            "verify.urllib.request.urlopen", side_effect=urllib.error.URLError("offline")
+            "verify.resolve_public_url", side_effect=verify.UnsafeURL("dns_resolution_failed")
         ):
             result = verify.check_url("https://official.example/call")
         self.assertFalse(result["reachable"])
-        self.assertIn("offline", result["error"])
+        self.assertEqual(result["error"], "dns_resolution_failed")
+
+    def test_blocks_local_private_and_internal_addresses_before_connecting(self):
+        for url in (
+            "http://localhost/",
+            "http://service.localhost/",
+            "http://127.0.0.1/",
+            "http://10.0.0.2/",
+            "http://169.254.169.254/",
+            "http://[::1]/",
+            "http://[fd00::1]/",
+            "http://service.internal/",
+            "http://user:pass@public.example/",
+            "http://public.example:8080/",
+        ):
+            with self.subTest(url=url):
+                result = verify.check_url(url)
+                self.assertFalse(result["reachable"])
+                self.assertIn(result["error"], {
+                    "non_public_hostname",
+                    "non_public_address",
+                    "embedded_credentials",
+                    "disallowed_port",
+                })
+
+    def test_rejects_private_dns_answers(self):
+        resolver = lambda *_args, **_kwargs: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("192.168.1.10", 443))
+        ]
+        with self.assertRaisesRegex(verify.UnsafeURL, "non_public_address"):
+            verify.resolve_public_url("https://public.example/call", resolver=resolver)
+
+    def test_validates_and_allows_public_cross_domain_redirect(self):
+        first_url = "https://official.example/start"
+        second_url = "https://submissions.other.example/apply"
+        first = FakeConnection(
+            FakeResponse(302, {"Location": second_url})
+        )
+        second = FakeConnection(
+            FakeResponse(200, {"Content-Type": "text/html"}, b"<title>Call</title>Open")
+        )
+        destinations = [
+            (first_url, "official.example", 443, ["93.184.216.34"]),
+            (second_url, "submissions.other.example", 443, ["93.184.216.35"]),
+        ]
+        with mock.patch("verify.resolve_public_url", side_effect=destinations) as resolve, mock.patch(
+            "verify._PinnedHTTPSConnection", side_effect=[first, second]
+        ):
+            result = verify.check_url(first_url)
+        self.assertTrue(result["reachable"])
+        self.assertEqual(result["final_url"], second_url)
+        self.assertEqual(resolve.call_count, 2)
+        self.assertTrue(first.closed)
+        self.assertTrue(second.closed)
+
+    def test_blocks_redirect_to_private_destination_before_connecting(self):
+        connection = FakeConnection(FakeResponse(302, {"Location": "http://127.0.0.1/admin"}))
+        with mock.patch(
+            "verify.resolve_public_url",
+            side_effect=[
+                ("https://official.example/start", "official.example", 443, ["93.184.216.34"]),
+                verify.UnsafeURL("non_public_address"),
+            ],
+        ), mock.patch("verify._PinnedHTTPSConnection", return_value=connection) as create_connection:
+            result = verify.check_url("https://official.example/start")
+        self.assertFalse(result["reachable"])
+        self.assertEqual(result["error"], "non_public_address")
+        self.assertEqual(create_connection.call_count, 1)
+        self.assertTrue(connection.closed)
+
+    def test_reports_http_timeout_and_connection_failures_separately(self):
+        safe_destination = (
+            "https://official.example/call",
+            "official.example",
+            443,
+            ["93.184.216.34"],
+        )
+        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
+            "verify._PinnedHTTPSConnection",
+            return_value=FakeConnection(FakeResponse(403)),
+        ):
+            response = verify.check_url("https://official.example/call")
+        self.assertEqual(response["error"], "http_403")
+        self.assertEqual(response["status"], 403)
+
+        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
+            "verify._PinnedHTTPSConnection",
+            return_value=FakeConnection(request_error=socket.timeout("slow")),
+        ):
+            response = verify.check_url("https://official.example/call")
+        self.assertTrue(response["error"].startswith("timeout:"))
+
+        with mock.patch("verify.resolve_public_url", return_value=safe_destination), mock.patch(
+            "verify._PinnedHTTPSConnection",
+            return_value=FakeConnection(request_error=ConnectionResetError("reset")),
+        ):
+            response = verify.check_url("https://official.example/call")
+        self.assertTrue(response["error"].startswith("connection_error:"))
+
+    def test_invalid_links_are_rejected_without_network_access(self):
+        for url in ("javascript:alert(1)", "https://[broken"):
+            with self.subTest(url=url):
+                result = verify.check_url(url)
+                self.assertFalse(result["reachable"])
+                self.assertEqual(result["error"], "invalid_http_url")
 
     def test_report_rejects_duplicates_and_keeps_review_queue_separate(self):
         candidate = raw_candidate()

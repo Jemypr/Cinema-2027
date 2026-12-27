@@ -9,11 +9,13 @@ import html.parser
 import http.client
 import json
 import re
+import socket
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 USER_AGENT = "Cinema-2027-discovery/1.0 (+https://jemypr.github.io/Cinema-2027/)"
@@ -80,8 +82,14 @@ def detect_language(text):
 
 
 def canonical_url(url):
-    parts = urllib.parse.urlsplit(url.strip())
+    try:
+        parts = urllib.parse.urlsplit(url.strip())
+        hostname = parts.hostname
+    except (AttributeError, ValueError):
+        return ""
     if parts.scheme.lower() not in {"http", "https"} or not parts.netloc:
+        return ""
+    if not hostname:
         return ""
     query = [
         (key, value)
@@ -179,8 +187,9 @@ def parse_open_calls_page(
     category,
     source_name="",
     search_language="und",
-    source_kind="official_open_calls",
+    source_kind="unverified_page_candidate",
     keywords=None,
+    keyword_groups=None,
 ):
     """Extract opportunity-like links from a configured open-calls page."""
     parser = _PageLinkParser()
@@ -190,7 +199,14 @@ def parse_open_calls_page(
         url = canonical_url(urllib.parse.urljoin(page_url, html.unescape(href or "")))
         if not url or not title:
             continue
-        if keywords:
+        if keyword_groups:
+            title_lower = title.lower()
+            if not all(
+                any(phrase.lower() in title_lower for phrase in group)
+                for group in keyword_groups
+            ):
+                continue
+        elif keywords:
             if not any(word.lower() in title.lower() for word in keywords):
                 continue
         elif not OPPORTUNITY_TERMS.search(title):
@@ -271,9 +287,11 @@ def build_tasks(config):
                     "source_name": page.get("name", urllib.parse.urlsplit(page["url"]).netloc),
                     "transport": "html",
                     "keywords": page.get("keywords", []),
+                    "keyword_groups": page.get("keyword_groups", []),
+                    "enabled": page.get("enabled", True),
                 }
             )
-    return tasks
+    return [task for task in tasks if task.get("enabled", True)]
 
 
 def fetch_feed(task, timeout=20):
@@ -289,6 +307,7 @@ def fetch_feed(task, timeout=20):
             task["search_language"],
             task["source_kind"],
             task.get("keywords"),
+            task.get("keyword_groups"),
         )
     return parse_feed(
         content,
@@ -301,27 +320,72 @@ def fetch_feed(task, timeout=20):
     )
 
 
+def classify_source_error(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return "http"
+    if isinstance(error, urllib.error.URLError):
+        reason = error.reason
+        if isinstance(reason, socket.gaierror):
+            return "dns"
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return "timeout"
+        return "connection"
+    if isinstance(error, (TimeoutError, socket.timeout)):
+        return "timeout"
+    if isinstance(error, ET.ParseError):
+        return "rss_parse"
+    if isinstance(error, socket.gaierror):
+        return "dns"
+    if isinstance(error, http.client.HTTPException):
+        return "http_protocol"
+    return "connection"
+
+
 def collect(config, max_workers=8):
     tasks = build_tasks(config)
     records = []
     failures = []
+    source_results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = {executor.submit(fetch_feed, task): task for task in tasks}
         for future in concurrent.futures.as_completed(futures):
             task = futures[future]
             try:
-                records.extend(future.result())
+                source_records = future.result()
+                records.extend(source_records)
+                source_results.append(
+                    {
+                        "url": task["url"],
+                        "category": task["category"],
+                        "query": task["query"],
+                        "status": "success",
+                        "records": len(source_records),
+                    }
+                )
             except (
+                urllib.error.HTTPError,
                 OSError,
                 urllib.error.URLError,
                 http.client.HTTPException,
                 ET.ParseError,
                 ValueError,
             ) as exc:
-                failure = {"url": task["url"], "error": str(exc)}
+                failure = {
+                    "url": task["url"],
+                    "category": task["category"],
+                    "query": task["query"],
+                    "error_type": classify_source_error(exc),
+                    "error": str(exc),
+                }
                 failures.append(failure)
+                source_results.append({**failure, "status": "failed", "records": 0})
                 print(f"تعذر جلب المصدر {task['url']}: {exc}", file=sys.stderr)
-    return tasks, deduplicate(records, int(config.get("max_age_days", 60))), failures
+    return (
+        tasks,
+        deduplicate(records, int(config.get("max_age_days", 60))),
+        failures,
+        source_results,
+    )
 
 
 def deduplicate(records, max_age_days, today=None):
@@ -399,10 +463,18 @@ def main(argv=None):
         parser.error("--workers must be at least 1")
     with args.config.open(encoding="utf-8") as source_file:
         config = json.load(source_file)
-    tasks, records, failures = collect(config, args.workers)
+    tasks, records, failures, source_results = collect(config, args.workers)
     result = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
         "queries_run": len(tasks),
+        "source_results": sorted(
+            source_results,
+            key=lambda source: (
+                source.get("category", ""),
+                source.get("query", ""),
+                source.get("url", ""),
+            ),
+        ),
         "source_failures": failures,
         "results": records,
     }
@@ -411,8 +483,12 @@ def main(argv=None):
     )
     print(
         f"اكتمل الاكتشاف: {len(records)} نتيجة أولية من {len(tasks)} استعلام/خلاصة؛ "
-        f"تعذر الوصول إلى {len(failures)} مصدر. النتائج غير متحقق منها."
+        f"{len(tasks) - len(failures)} مصدر نجح و{len(failures)} فشل. النتائج غير متحقق منها."
     )
+    for error_type, count in sorted(
+        Counter(failure["error_type"] for failure in failures).items()
+    ):
+        print(f"إخفاقات {error_type}: {count}")
     return 1 if failures and not records else 0
 
 

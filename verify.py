@@ -2,12 +2,15 @@
 
 import argparse
 import datetime as dt
+import http.client
 import html.parser
+import ipaddress
 import json
 import re
+import socket
+import ssl
 import urllib.error
 import urllib.parse
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +22,7 @@ DEFAULT_PENDING = Path(__file__).with_name("pending.json")
 DEFAULT_REPORT = Path(__file__).with_name("verification_report.json")
 USER_AGENT = "Cinema-2027-verification/1.0 (+https://jemypr.github.io/Cinema-2027/)"
 MAX_PAGE_BYTES = 2_000_000
+ALLOWED_PORTS = {80, 443}
 MONTHS = {
     month.lower(): number
     for number, names in enumerate(
@@ -84,6 +88,76 @@ def extract_page_text(document):
     return " ".join(parser.parts), " ".join(parser.title_parts)
 
 
+class UnsafeURL(ValueError):
+    """A URL resolves to, or redirects to, a non-public network destination."""
+
+
+def resolve_public_url(url, resolver=socket.getaddrinfo):
+    """Validate a public destination and return the exact IPs safe to connect to."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+        port = parts.port
+    except ValueError as exc:
+        raise UnsafeURL("invalid_url") from exc
+    if parts.scheme.lower() not in {"http", "https"} or not parts.hostname:
+        raise UnsafeURL("unsupported_url")
+    if parts.username is not None or parts.password is not None:
+        raise UnsafeURL("embedded_credentials")
+    if port is not None and port not in ALLOWED_PORTS:
+        raise UnsafeURL("disallowed_port")
+
+    hostname = parts.hostname.rstrip(".").lower()
+    if hostname == "localhost" or hostname.endswith((".localhost", ".local", ".internal")):
+        raise UnsafeURL("non_public_hostname")
+    try:
+        address = ipaddress.ip_address(hostname)
+    except ValueError:
+        try:
+            answers = resolver(hostname, port or (443 if parts.scheme.lower() == "https" else 80),
+                               type=socket.SOCK_STREAM)
+        except socket.gaierror as exc:
+            raise UnsafeURL("dns_resolution_failed") from exc
+        except (OSError, TimeoutError) as exc:
+            raise UnsafeURL("dns_resolution_failed") from exc
+        addresses = list(dict.fromkeys(
+            answer[4][0].split("%", 1)[0] for answer in answers
+        ))
+        if not addresses:
+            raise UnsafeURL("dns_resolution_failed")
+    else:
+        addresses = [str(address)]
+    for resolved in addresses:
+        try:
+            parsed_address = ipaddress.ip_address(resolved)
+        except ValueError as exc:
+            raise UnsafeURL("invalid_dns_address") from exc
+        if not parsed_address.is_global:
+            raise UnsafeURL("non_public_address")
+    safe_url = urllib.parse.urlunsplit(
+        (parts.scheme.lower(), parts.netloc, parts.path or "/", parts.query, "")
+    )
+    try:
+        normalized_host = str(ipaddress.ip_address(hostname))
+    except ValueError:
+        normalized_host = hostname.encode("idna").decode("ascii")
+    return (
+        safe_url,
+        normalized_host,
+        port or (443 if parts.scheme.lower() == "https" else 80),
+        sorted(addresses, key=lambda value: ipaddress.ip_address(value).version),
+    )
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, hostname, address, port, timeout):
+        super().__init__(hostname, port, timeout=timeout, context=ssl.create_default_context())
+        self._pinned_address = address
+
+    def connect(self):
+        sock = socket.create_connection((self._pinned_address, self.port), self.timeout)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+
+
 def extract_date_candidates(text, observed_in):
     """Extract possible dates, without assuming they are application deadlines."""
     candidates = []
@@ -112,38 +186,84 @@ def extract_date_candidates(text, observed_in):
 
 
 def check_url(url, timeout=15):
-    """Check a URL without following arbitrary HTML links; return explicit errors."""
+    """Check a public URL, validating every redirect target before following it."""
     normalized = canonical_url(url or "")
     if not normalized:
         return {"url": url or "", "reachable": False, "error": "invalid_http_url"}
-    request = urllib.request.Request(
-        normalized,
-        headers={"User-Agent": USER_AGENT, "Range": f"bytes=0-{MAX_PAGE_BYTES - 1}"},
-    )
+    current_url = normalized
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = response.read(MAX_PAGE_BYTES)
-            content_type = response.headers.get("Content-Type", "")
-            is_html = "html" in content_type.lower() or not content_type
-            text, title = extract_page_text(body.decode("utf-8", "replace")) if is_html else ("", "")
-            return {
-                "url": normalized,
-                "final_url": canonical_url(response.geturl()),
-                "reachable": True,
-                "status": getattr(response, "status", 200),
-                "content_type": content_type,
-                "title": title,
-                "page_text": text,
-            }
-    except urllib.error.HTTPError as exc:
+        for _ in range(6):
+            safe_url, hostname, port, addresses = resolve_public_url(current_url)
+            parts = urllib.parse.urlsplit(safe_url)
+            path = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
+            address = addresses[0]
+            if parts.scheme == "https":
+                connection = _PinnedHTTPSConnection(hostname, address, port, timeout)
+            else:
+                connection = http.client.HTTPConnection(address, port, timeout=timeout)
+            host_header = f"[{hostname}]" if ":" in hostname else hostname
+            try:
+                connection.request(
+                    "GET",
+                    path,
+                    headers={
+                        "Host": host_header,
+                        "User-Agent": USER_AGENT,
+                        "Range": f"bytes=0-{MAX_PAGE_BYTES - 1}",
+                        "Connection": "close",
+                    },
+                )
+                response = connection.getresponse()
+                if response.status in {301, 302, 303, 307, 308}:
+                    location = response.getheader("Location")
+                    response.read(1024)
+                    if not location:
+                        return {
+                            "url": normalized,
+                            "reachable": False,
+                            "status": response.status,
+                            "error": "http_redirect_without_location",
+                        }
+                    current_url = urllib.parse.urljoin(safe_url, location)
+                    continue
+                if response.status < 200 or response.status >= 300:
+                    return {
+                        "url": normalized,
+                        "final_url": safe_url,
+                        "reachable": False,
+                        "status": response.status,
+                        "error": f"http_{response.status}",
+                    }
+                body = response.read(MAX_PAGE_BYTES)
+                content_type = response.getheader("Content-Type", "")
+                is_html = "html" in content_type.lower() or not content_type
+                text, title = extract_page_text(body.decode("utf-8", "replace")) if is_html else ("", "")
+                return {
+                    "url": normalized,
+                    "final_url": safe_url,
+                    "reachable": True,
+                    "status": response.status,
+                    "content_type": content_type,
+                    "title": title,
+                    "page_text": text,
+                }
+            finally:
+                connection.close()
         return {
             "url": normalized,
             "reachable": False,
-            "status": exc.code,
-            "error": f"http_{exc.code}",
+            "error": "too_many_redirects",
         }
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+    except UnsafeURL as exc:
         return {"url": normalized, "reachable": False, "error": str(exc)}
+    except socket.gaierror as exc:
+        return {"url": normalized, "reachable": False, "error": f"dns_resolution_failed: {exc}"}
+    except (TimeoutError, socket.timeout) as exc:
+        return {"url": normalized, "reachable": False, "error": f"timeout: {exc}"}
+    except http.client.HTTPException as exc:
+        return {"url": normalized, "reachable": False, "error": f"http_protocol_error: {exc}"}
+    except OSError as exc:
+        return {"url": normalized, "reachable": False, "error": f"connection_error: {exc}"}
 
 
 def _domain_allowed(url, domains):
