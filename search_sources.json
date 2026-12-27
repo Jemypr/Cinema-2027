@@ -1,0 +1,175 @@
+{
+  "google_news": {
+    "enabled": true,
+    "days": 30,
+    "locales": {
+      "en": {
+        "hl": "en-US",
+        "gl": "US",
+        "ceid": "US:en"
+      },
+      "ar": {
+        "hl": "ar-EG",
+        "gl": "EG",
+        "ceid": "EG:ar"
+      },
+      "fr": {
+        "hl": "fr-FR",
+        "gl": "FR",
+        "ceid": "FR:fr"
+      }
+    }
+  },
+  "max_age_days": 60,
+  "categories": [
+    {
+      "id": "festivals",
+      "name": "المهرجانات",
+      "queries": {
+        "en": ["film festival submissions open call Egypt Arab 2027"],
+        "ar": ["فتح باب التقديم مهرجان سينمائي أفلام مصر عربية 2027"],
+        "fr": ["appel à films festival cinéma Égypte arabe 2027"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": [
+        {
+          "name": "Malmö Arab Film Festival submissions",
+          "url": "https://www.maffswe.com/submit/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["film", "submission"]
+        },
+        {
+          "name": "Alexandria Short Film Festival submissions",
+          "url": "https://alex-sff.com/film-submission/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["film", "submission", "festival"]
+        }
+      ]
+    },
+    {
+      "id": "production_grants",
+      "name": "منح الإنتاج",
+      "queries": {
+        "en": ["film production grant funding open call Egyptian Arab filmmakers"],
+        "ar": ["منحة دعم إنتاج أفلام صناع أفلام مصريين عرب"],
+        "fr": ["aide financement production cinéma appel à projets Égypte arabe"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": [
+        {
+          "name": "IDFA Bertha Fund",
+          "url": "https://professionals.idfa.nl/training-funding/funding/about-the-idfa-bertha-fund/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["fund", "application", "deadline"]
+        },
+        {
+          "name": "Doha Film Institute",
+          "url": "https://www.dohafilm.com/en/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["grant", "fund", "film"]
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "name": "تطوير السيناريو والمشاريع",
+      "queries": {
+        "en": ["screenwriting film project development lab residency open call Arab Egypt"],
+        "ar": ["ورشة معمل تطوير سيناريو مشاريع أفلام دعوة مفتوحة مصر العرب"],
+        "fr": ["résidence écriture atelier développement projet cinéma appel Égypte arabe"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": [
+        {
+          "name": "Atlas Workshops",
+          "url": "https://atlasateliers.marrakech-festival.com/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["workshop", "call", "project"]
+        },
+        {
+          "name": "Hubert Bals Fund deadlines",
+          "url": "https://iffr.com/en/hubert-bals-fund/hbf-practical-info-deadlines",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["deadline", "application", "fund"]
+        }
+      ]
+    },
+    {
+      "id": "coproduction",
+      "name": "الإنتاج المشترك",
+      "queries": {
+        "en": ["film co-production market forum open call MENA Arab filmmakers"],
+        "ar": ["سوق إنتاج مشترك سينمائي ملتقى صناع أفلام العرب فتح التقديم"],
+        "fr": ["marché coproduction cinéma appel producteurs arabes Égypte"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": []
+    },
+    {
+      "id": "post_production",
+      "name": "ما بعد الإنتاج",
+      "queries": {
+        "en": ["film post-production grant editing sound color open call Arab Egypt"],
+        "ar": ["منحة ما بعد الإنتاج مونتاج صوت تلوين أفلام مصر عربية"],
+        "fr": ["aide postproduction cinéma montage son étalonnage appel Égypte arabe"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": []
+    },
+    {
+      "id": "student_films",
+      "name": "أفلام الطلبة",
+      "queries": {
+        "en": ["student film festival competition submissions Egypt Arab film schools"],
+        "ar": ["مهرجان مسابقة أفلام طلاب سينما فتح التقديم مصر عربية"],
+        "fr": ["festival concours films étudiants cinéma Égypte arabe appel"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": [
+        {
+          "name": "Cannes La Cinef rules",
+          "url": "https://www.festival-cannes.com/en/take-part/submit-a-film/la-cinef-rules-and-regulations/",
+          "language": "en",
+          "kind": "official_open_calls",
+          "keywords": ["film", "cinef", "submit"]
+        }
+      ]
+    },
+    {
+      "id": "residencies",
+      "name": "الإقامات الفنية",
+      "queries": {
+        "en": ["film artist residency open call Arab Egyptian filmmakers"],
+        "ar": ["إقامة فنية سينمائية دعوة مفتوحة صناع أفلام مصر العرب"],
+        "fr": ["résidence artistique cinéma appel à candidatures Égypte arabe"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": []
+    },
+    {
+      "id": "training",
+      "name": "التدريب",
+      "queries": {
+        "en": ["film workshop training program open call Egypt Arab filmmakers"],
+        "ar": ["ورشة تدريب سينمائي برنامج صناع أفلام فتح باب التقديم مصر العرب"],
+        "fr": ["formation atelier cinéma appel à candidatures Égypte arabe"]
+      },
+      "official_domains": [],
+      "feeds": [],
+      "pages": []
+    }
+  ]
+}

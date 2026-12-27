@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+discovered_raw.json
+pending.json
+verification_report.json
