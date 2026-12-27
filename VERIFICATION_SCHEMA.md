@@ -20,7 +20,7 @@ The record-level `verificationStatus` is one of `verified`, `partially_verified`
 
 ## Field-level evidence
 
-Each changing or decision-critical field has a matching entry in `fieldVerification` (including deadline, opening date, deadline type, entry fee, funding/awards, eligibility, requirements, location, categories, free-entry status, half-year classification, and project stages).
+Each changing or decision-critical field has a matching entry in `fieldVerification` (including the current `opportunityStatus`, deadline, opening date, deadline type, entry fee, funding/awards, eligibility, requirements, location, categories, free-entry status, half-year classification, and project stages).
 
 Each field entry uses:
 
