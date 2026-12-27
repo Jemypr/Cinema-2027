@@ -13,7 +13,7 @@ GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MOD
 LISTS = ["https://asianfilmfestivals.com/call-for-entries/"]  # صفحات تجمع الفرص المفتوحة
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FIELD_VERIFICATION_FIELDS = [
-    "deadline", "opens", "deadlineType", "entryFee", "awardOrFunding",
+    "opportunityStatus", "deadline", "opens", "deadlineType", "entryFee", "awardOrFunding",
     "eligibility", "requirements", "location", "categories", "isFree",
     "half", "stages",
 ]
