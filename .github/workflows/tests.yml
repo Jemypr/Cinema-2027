@@ -60,7 +60,7 @@ jobs:
 
       - name: Check inline JavaScript syntax
         run: |
-          python -c "import re,pathlib; html=pathlib.Path('index.html').read_text(encoding='utf-8'); scripts=re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.S); pathlib.Path('/tmp/cinema-inline.js').write_text('\\n'.join(scripts), encoding='utf-8')"
+          python -c "import re,pathlib; html=pathlib.Path('index.html').read_text(encoding='utf-8'); scripts=re.findall(r'<script[^>]*>(.*?)</script>', html, re.S); pathlib.Path('/tmp/cinema-inline.js').write_text(chr(10).join(scripts), encoding='utf-8')"
           node --check /tmp/cinema-inline.js
 
       - name: Run all offline tests
