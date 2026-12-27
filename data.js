@@ -484,18 +484,18 @@ window.ITEMS = [
   "id": "aswan",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "closed",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AswanWomenFF",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AswanWomenFF",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -503,9 +503,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://filmfreeway.com/AswanWomenFF",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -555,8 +555,8 @@ window.ITEMS = [
   },
   "isFree": false,
   "title": "مهرجان أسوان الدولي لأفلام المرأة (د. 11)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2026-12-20",
+  "deadlineLabel": "انتهى التقديم في 20 ديسمبر 2026",
   "location": "أسوان، مصر",
   "entryFee": "أفلام الجنوب مجانية | الرئيسية: $4–$5 (متأخرة)",
   "awardOrFunding": "جوائز ومنافسة رئيسية (للمتابعة لدورة 2028)",
@@ -570,10 +570,10 @@ window.ITEMS = [
   "email": "submission@aiwff.org",
   "officialSite": "http://aiwff.org/home/",
   "url": "https://filmfreeway.com/AswanWomenFF",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2026-12-20 (غير متحقق). الحالة السابقة: closed (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: أسوان، مصر (16–21 أبريل 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://filmfreeway.com/AswanWomenFF",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد/المواعيد المعلنة حتى 2026-12-20 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -1635,18 +1635,18 @@ window.ITEMS = [
   "id": "krakow",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.polishshorts.pl/en/news/7012",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.polishshorts.pl/en/news/7012",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -1654,9 +1654,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.polishshorts.pl/en/news/7012",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -1709,8 +1709,8 @@ window.ITEMS = [
    "completed"
   ],
   "title": "مهرجان كراكوف السينمائي (د. 67) — بولندا",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-01-31",
+  "deadlineLabel": "آخر موعد للأفلام الدولية المنجزة بعد 31 أكتوبر 2026: 31 يناير 2027",
   "location": "كراكوف، بولندا",
   "entryFee": "قصير: €18 | طويل: €33",
   "awardOrFunding": "مسابقات دولية للقصير والطويل",
@@ -1722,10 +1722,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.krakowfilmfestival.pl/",
   "url": "https://www.krakowfilmfestival.pl/",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-01-31 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: كراكوف، بولندا (30 مايو – 6 يونيو 2027) (غير متحقق).",
+  "deadlineType": "fixed",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.polishshorts.pl/en/news/7012",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد/المواعيد المعلنة حتى 2027-01-31 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
@@ -1928,18 +1928,18 @@ window.ITEMS = [
   "id": "locarno-pardi",
   "type": "festival",
   "status": "under_review",
-  "opportunityStatus": "unknown",
-  "verificationStatus": "unverified",
+  "opportunityStatus": "open",
+  "verificationStatus": "partially_verified",
   "fieldVerification": {
    "opportunityStatus": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.swissfilms.ch/en/festival/locarno-film-festival/e115426d55b4452490dd66725e9482fd",
+    "verifiedAt": "2026-12-27"
    },
    "deadline": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.swissfilms.ch/en/festival/locarno-film-festival/e115426d55b4452490dd66725e9482fd",
+    "verifiedAt": "2026-12-27"
    },
    "opens": {
     "status": "unverified",
@@ -1947,9 +1947,9 @@ window.ITEMS = [
     "verifiedAt": null
    },
    "deadlineType": {
-    "status": "unverified",
-    "sourceUrl": null,
-    "verifiedAt": null
+    "status": "verified",
+    "sourceUrl": "https://www.swissfilms.ch/en/festival/locarno-film-festival/e115426d55b4452490dd66725e9482fd",
+    "verifiedAt": "2026-12-27"
    },
    "entryFee": {
     "status": "unverified",
@@ -2002,8 +2002,8 @@ window.ITEMS = [
    "completed"
   ],
   "title": "لوكارنو — Pardi di Domani (أفلام قصيرة)",
-  "deadline": null,
-  "deadlineLabel": "الموعد غير مؤكد — مراجعة مطلوبة",
+  "deadline": "2027-02-19",
+  "deadlineLabel": "مواعيد متعددة: مبكر 19 فبراير؛ عادي 9 أبريل؛ متأخر 23 أبريل 2027",
   "location": "لوكارنو، سويسرا",
   "entryFee": "تبدأ من CHF 40 للقصير",
   "awardOrFunding": "مسابقة دولية للقصير والمتوسط",
@@ -2015,10 +2015,10 @@ window.ITEMS = [
   "email": "",
   "officialSite": "https://www.locarnofestival.ch/",
   "url": "https://locarnofestival.ch/LFF/Film-Submission",
-  "deadlineType": "unknown",
-  "lastVerified": null,
-  "verificationSource": null,
-  "verificationNotes": "الموعد السابق في الملف: 2027-04-22 (غير متحقق). الحالة السابقة: open (تصنيف قديم غير معتمد). لم يتسن التحقق من هذا السجل باتصال حي؛ تعذر حل DNS عند اختبار مصادر رسمية أخرى، ولم تُختبر هذه الصفحة مباشرة. أبقيت السجل للمراجعة ولم أعتبر الرابط أو التاريخ دليلاً. لم يتم التحقق من الرسوم أو الأهلية أو الشروط أو تفاصيل البرنامج أيضاً. الموقع/موعد الحدث السابق: لوكارنو، سويسرا (4–14 أغسطس 2027) (غير متحقق).",
+  "deadlineType": "multiple",
+  "lastVerified": "2026-12-27",
+  "verificationSource": "https://www.swissfilms.ch/en/festival/locarno-film-festival/e115426d55b4452490dd66725e9482fd",
+  "verificationNotes": "تم التحقق من حالة التقديم والموعد/المواعيد المعلنة حتى 2027-02-19 من المصدر المشار إليه بتاريخ 2026-12-27. بقية الحقول لم تُراجع ضمن هذه الدفعة.",
   "opens": null
  },
  {
