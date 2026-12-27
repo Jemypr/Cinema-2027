@@ -1056,6 +1056,7 @@
           const b = statusBadgeInfo(status);
           const verificationBadge = verificationBadgeInfo(item);
           const statusDate = getStatusDateInfo(item);
+          const dateEvidenceField = status === 'upcoming' ? 'opens' : 'deadline';
           const userSt = state.trackStatus[item.id] || 'none';
           const isOpen = !!state.expanded[item.id];
           const typeLabel = item.type === 'festival' ? 'مهرجان' : 'منحة / صندوق';
@@ -1092,7 +1093,7 @@
               </div>
 
               <div class="card-meta">
-                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}</span></div>
+                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}<small class="field-evidence">${getFieldVerificationLabel(item, dateEvidenceField)}</small>${getFieldEvidenceMarkup(item, dateEvidenceField)}</span></div>
                 <div class="meta-row"><span class="meta-label">المكان — ${getFieldVerificationLabel(item, 'location')}:</span><span>${escapeHtml(item.location)}${getFieldEvidenceMarkup(item, 'location')}</span></div>
                 <div class="meta-row"><span class="meta-label">الفئات — ${getFieldVerificationLabel(item, 'categories')}:</span><span>${escapeHtml(item.categories)}${getFieldEvidenceMarkup(item, 'categories')}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
