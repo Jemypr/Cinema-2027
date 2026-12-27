@@ -110,10 +110,10 @@ def validate_opportunities(items, today=None):
         if opportunity_status == "open":
             if item.get("deadlineType") not in {"fixed", "multiple", "rolling"}:
                 errors.append(f"{label}: open status requires a known deadline type")
-            if field_map.get("deadlineType", {}).get("status") != "verified":
+            if (field_map.get("deadlineType") or {}).get("status") != "verified":
                 errors.append(f"{label}: open status requires verified deadlineType")
             if item.get("deadlineType") in {"fixed", "multiple"} and (
-                not item.get("deadline") or field_map.get("deadline", {}).get("status") != "verified"
+                not item.get("deadline") or (field_map.get("deadline") or {}).get("status") != "verified"
             ):
                 errors.append(f"{label}: open fixed/multiple deadline must be verified")
             if item.get("deadlineType") == "rolling" and item.get("deadline"):
@@ -122,7 +122,7 @@ def validate_opportunities(items, today=None):
             if _valid_date(deadline) and date.fromisoformat(deadline) < today:
                 warnings.append(f"{label}: deadline passed; status requires evidence-based review")
         elif opportunity_status == "upcoming":
-            if not _valid_date(item.get("opens")) or field_map.get("opens", {}).get("status") != "verified":
+            if not _valid_date(item.get("opens")) or (field_map.get("opens") or {}).get("status") != "verified":
                 errors.append(f"{label}: upcoming status requires a verified opening date")
             elif date.fromisoformat(item["opens"]) <= today:
                 warnings.append(f"{label}: opening date passed; status requires evidence-based review")
