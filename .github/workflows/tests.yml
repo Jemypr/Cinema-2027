@@ -5,6 +5,7 @@ on:
     branches:
       - discovery-engine
       - data-integrity-hardening
+      - ui-data-verification-separation
   pull_request:
     branches:
       - main
@@ -56,6 +57,11 @@ jobs:
 
       - name: Validate workflow syntax
         run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/tests.yml"); YAML.load_file(".github/workflows/discover.yml"); YAML.load_file(".github/workflows/update.yml")'
+
+      - name: Check inline JavaScript syntax
+        run: |
+          python -c "import re,pathlib; html=pathlib.Path('index.html').read_text(encoding='utf-8'); scripts=re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.S); pathlib.Path('/tmp/cinema-inline.js').write_text('\\n'.join(scripts), encoding='utf-8')"
+          node --check /tmp/cinema-inline.js
 
       - name: Run all offline tests
         run: python -m unittest discover -s tests -v
