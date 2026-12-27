@@ -1,0 +1,53 @@
+name: Discover cinema opportunities
+
+on:
+  push:
+    branches:
+      - discovery-engine
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cinema-opportunity-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: discovery-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Discover leads
+        run: python discover.py
+
+      - name: Verify leads
+        if: always() && hashFiles('discovered_raw.json') != ''
+        run: python verify.py
+
+      - name: Upload discovery results
+        if: always() && hashFiles('discovered_raw.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinema-discovery-${{ github.run_id }}
+          path: |
+            discovered_raw.json
+            pending.json
+            verification_report.json
+          if-no-files-found: warn
+          retention-days: 30
