@@ -936,7 +936,7 @@
         const hosts = new Set();
         ITEMS.forEach(item => {
           const candidate = item.officialSite || item.url;
-          try { if (candidate) hosts.add(new URL(candidate).hostname.toLowerCase().replace(/^www\\./, '')); } catch (e) {}
+          try { if (candidate) hosts.add(new URL(candidate).hostname.toLowerCase().replace(/^www\./, '')); } catch (e) {}
         });
         return hosts.size;
       }
