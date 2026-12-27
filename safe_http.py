@@ -122,12 +122,33 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
 
 
-def fetch_public(url, timeout=20, max_bytes=5_000_000, headers=None, resolver=socket.getaddrinfo):
+def fetch_public(
+    url,
+    timeout=20,
+    max_bytes=5_000_000,
+    headers=None,
+    resolver=socket.getaddrinfo,
+    method="GET",
+    body=None,
+    allow_redirects=True,
+):
     """Fetch a public HTTP(S) resource without DNS rebinding or unsafe redirects."""
+    if method not in {"GET", "HEAD", "POST"}:
+        raise SafeHTTPError("unsupported_http_method")
+    if body is not None and not isinstance(body, bytes):
+        raise SafeHTTPError("request_body_must_be_bytes")
     current_url = url
+    current_method = method
+    current_body = body
+    original_origin = None
     for _ in range(6):
         safe_url, hostname, port, addresses = _public_destination(current_url, resolver)
         parts = urllib.parse.urlsplit(safe_url)
+        origin = (parts.scheme.lower(), hostname.lower(), port)
+        if original_origin is None:
+            original_origin = origin
+        elif origin != original_origin and current_method != "GET":
+            raise UnsafeURL("cross_origin_redirect_for_non_get")
         path = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
         address = addresses[0]
         if parts.scheme == "https":
@@ -136,18 +157,28 @@ def fetch_public(url, timeout=20, max_bytes=5_000_000, headers=None, resolver=so
             connection = http.client.HTTPConnection(address, port, timeout=timeout)
         host_header = f"[{hostname}]" if ":" in hostname else hostname
         request_headers = {
-            "Host": host_header,
             "Connection": "close",
         }
         request_headers.update(headers or {})
+        if origin != original_origin:
+            request_headers = {
+                key: value for key, value in request_headers.items()
+                if key.lower() not in {"authorization", "proxy-authorization", "x-goog-api-key"}
+            }
+        request_headers["Host"] = host_header
         try:
-            connection.request("GET", path, headers=request_headers)
+            connection.request(current_method, path, body=current_body, headers=request_headers)
             response = connection.getresponse()
             if response.status in REDIRECT_STATUSES:
                 location = response.getheader("Location")
                 response.read(1024)
                 if not location:
                     raise SafeHTTPError("http_redirect_without_location")
+                if not allow_redirects:
+                    raise SafeHTTPError("redirect_not_allowed")
+                if response.status in {301, 302, 303} and current_method != "GET":
+                    current_method = "GET"
+                    current_body = None
                 current_url = urllib.parse.urljoin(safe_url, location)
                 continue
             if response.status < 200 or response.status >= 300:

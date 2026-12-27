@@ -1,18 +1,27 @@
-name: Discovery engine tests
+name: Data integrity and discovery tests
 
 on:
   push:
     branches:
       - discovery-engine
+      - data-integrity-hardening
   pull_request:
     branches:
       - main
     paths:
       - ".github/workflows/tests.yml"
+      - ".github/workflows/update.yml"
+      - "safe_http.py"
       - "discover.py"
       - "verify.py"
+      - "update.py"
+      - "data_integrity.py"
+      - "data.js"
+      - "index.html"
       - "search_sources.json"
       - "tests/**"
+      - "README.md"
+      - "DATA_AUDIT.md"
       - "README_DISCOVERY.md"
       - "VERIFYING_OPPORTUNITIES.md"
 
@@ -31,6 +40,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -38,13 +49,30 @@ jobs:
           python-version: "3.12"
 
       - name: Compile Python files
-        run: python -m py_compile safe_http.py discover.py verify.py tests/test_discover.py tests/test_verify.py
+        run: python -m py_compile safe_http.py discover.py verify.py update.py data_integrity.py tests/*.py
 
       - name: Validate source configuration
         run: python -m json.tool search_sources.json
+
+      - name: Validate workflow syntax
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/tests.yml"); YAML.load_file(".github/workflows/discover.yml"); YAML.load_file(".github/workflows/update.yml")'
 
       - name: Run all offline tests
         run: python -m unittest discover -s tests -v
 
       - name: Check patch formatting
-        run: git diff --check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git diff --check "origin/$BASE_REF...HEAD"
+          elif [ -n "$EVENT_BEFORE" ] \
+            && [ "$EVENT_BEFORE" != "0000000000000000000000000000000000000000" ] \
+            && git cat-file -e "$EVENT_BEFORE^{commit}" 2>/dev/null; then
+            git diff --check "$EVENT_BEFORE..HEAD"
+          else
+            empty_tree=$(git hash-object -t tree /dev/null)
+            git diff --check "$empty_tree..HEAD"
+          fi

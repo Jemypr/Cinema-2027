@@ -349,6 +349,8 @@
     .card.open { border-top-color: var(--emerald); }
     .card.soon { border-top-color: var(--gold); }
     .card.closed { border-top-color: var(--closed); opacity: 0.88; }
+    .card.upcoming { border-top-color: var(--gold); }
+    .card.not_announced, .card.under_review { border-top-color: var(--border-strong); }
 
     .card-head {
       display: flex;
@@ -370,6 +372,7 @@
     .badge-open { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.25); }
     .badge-soon { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(229,169,60,0.28); }
     .badge-closed { background: var(--closed-soft); color: #cbd5e1; }
+    .badge-under-review { background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
     .badge-type-fest { background: rgba(96, 165, 250, 0.13); color: #93c5fd; }
     .badge-type-grant { background: rgba(229, 169, 60, 0.13); color: #fde68a; }
     .badge-free { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
@@ -618,8 +621,8 @@
             <div class="stat-label">فرصة</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num crimson" id="statUrgent">5</div>
-            <div class="stat-label">عاجلة (خلال 20 يوماً)</div>
+            <div class="stat-num crimson" id="statOpen">0</div>
+            <div class="stat-label">فرص مفتوحة مؤكدة</div>
           </div>
           <div class="stat-card">
             <div class="stat-num emerald" id="statFree">4</div>
@@ -627,7 +630,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-num gold" id="statSites">28</div>
-            <div class="stat-label">موقع رسمي مباشر</div>
+            <div class="stat-label">روابط جهات مسجلة</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="statTracked">0</div>
@@ -646,11 +649,18 @@
         <button type="button" class="tab-btn active" data-tab="all">الكل <span class="tab-count" id="cAll">12</span></button>
         <button type="button" class="tab-btn" data-tab="festival">مهرجانات <span class="tab-count" id="cFest">6</span></button>
         <button type="button" class="tab-btn" data-tab="grant">منح ودعم <span class="tab-count" id="cGrant">6</span></button>
-        <button type="button" class="tab-btn" data-tab="urgent">عاجل <span class="tab-count" id="cUrgent">5</span></button>
         <button type="button" class="tab-btn" data-tab="free">مجاني <span class="tab-count" id="cFree">3</span></button>
         <button type="button" class="tab-btn" data-tab="saved">قائمتي <span class="tab-count" id="cSaved">0</span></button>
         <button type="button" class="tab-btn" data-tab="h2">النصف الثاني 2027 <span class="tab-count" id="cH2">9</span></button>
-        <button type="button" class="tab-btn" data-tab="sites">المواقع الرسمية <span class="tab-count" id="cSites">28</span></button>
+        <button type="button" class="tab-btn" data-tab="sites">روابط الجهات <span class="tab-count" id="cSites">28</span></button>
+      </div>
+      <div class="tabs" id="statusBar" aria-label="تصفية حسب حالة الفرصة">
+        <button type="button" class="tab-btn active" data-status="all">كل الحالات</button>
+        <button type="button" class="tab-btn" data-status="open">مفتوح</button>
+        <button type="button" class="tab-btn" data-status="upcoming">قريباً</button>
+        <button type="button" class="tab-btn" data-status="closed">مغلق بالفعل</button>
+        <button type="button" class="tab-btn" data-status="not_announced">لم يُعلن عن الموعد بعد</button>
+        <button type="button" class="tab-btn" data-status="under_review">قيد المراجعة</button>
       </div>
       <div class="stage-row" id="stageBar">
         <span class="stage-label">مرحلة مشروعك:</span>
@@ -705,14 +715,6 @@
       const ITEMS = window.ITEMS || [];
       document.querySelectorAll('.upd').forEach(e => e.textContent = window.UPDATED || '');
 
-      ITEMS.forEach(it => {
-        const now = new Date();
-        if (it.opens && now >= new Date(it.opens + 'T00:00:00+02:00')) it.status = 'open';
-        if (it.status === 'closed' || it.status === 'soon') return;
-        const left = Math.floor((new Date(it.deadline + 'T23:59:59+02:00') - now) / 864e5);
-        it.status = left < 0 ? 'closed' : left <= 20 ? 'urgent' : 'open';
-      });
-
       const STAGE_MAP = {
         'maff-fest': ['completed'],
         'asff': ['completed'],
@@ -741,17 +743,16 @@
         post: 'بعد الإنتاج',
         completed: 'فيلم مكتمل'
       };
-      const H2_IDS = new Set(['sundance-doc-fund', 'hurghada-2027', 'ciff-2027', 'marrakech-atlas', 'lafabrique-cinema', 'carthage-jcc', 'cairo-shorts', 'cinegouna', 'mawred-grants']);
-
       function getStages(item) {
         return item.stages || STAGE_MAP[item.id] || ['completed'];
       }
       function isH2(item) {
-        return item.half === 'h2' || H2_IDS.has(item.id);
+        return item.half === 'h2' && getOpportunityStatus(item) !== 'under_review';
       }
 
       let state = {
         tab: 'all',
+        status: 'all',
         stage: 'all',
         query: '',
         expanded: {},
@@ -842,30 +843,50 @@
           .replace(/"/g, '&quot;');
       }
 
-      function getCountdownText(dateStr, status) {
-        if (status === 'closed') return 'أُغلق';
-        const ref = new Date();
-        const target = new Date(dateStr + 'T23:59:59+02:00');
-        const diffDays = Math.floor((target - ref) / (1000 * 60 * 60 * 24));
-        if (status === 'soon' && target < ref) return 'راجع الموقع الرسمي';
-        if (status === 'soon' && dateStr === '2027-05-28') return 'متوقع ربيع 2027';
-        if (status === 'soon' && dateStr === '2027-01-27') return '4 دورات سنوية';
-        if (status === 'soon' && dateStr === '2027-03-19') return 'يفتح 15 يناير';
-        if (status === 'soon' && dateStr === '2027-02-28') return 'يفتح 17 يناير';
-        if (status === 'soon' && dateStr === '2027-06-30') return 'متابعة سنوية';
-        if (status === 'soon' && dateStr === '2027-02-09') return 'يفتح 9 فبراير';
-        if (status === 'soon' && dateStr === '2027-04-02') return 'مواعيد 2027 قريباً';
-        if (isH2({ id: '', half: dateStr >= '2027-06-01' ? 'h2' : '' }) && status === 'soon') return 'النصف الثاني 2027';
-        if (diffDays < 0) return 'أُغلق';
-        if (diffDays === 0) return 'آخر يوم!';
-        return 'متبقٍ ' + diffDays + ' يوم';
+      function getOpportunityStatus(item) {
+        const validStatuses = ['open', 'upcoming', 'closed', 'not_announced', 'under_review'];
+        if (validStatuses.includes(item.status)) {
+          if (item.status !== 'under_review' && (!item.lastVerified || !item.verificationSource)) {
+            return 'under_review';
+          }
+          return item.status;
+        }
+        return 'under_review';
+      }
+
+      function getStatusDateInfo(item) {
+        const status = getOpportunityStatus(item);
+        if (status === 'closed') {
+          return { label: 'الحالة', value: 'مغلق بالفعل' + (item.deadline ? ` — الموعد السابق: ${item.deadline}` : '') };
+        }
+        if (status === 'upcoming') {
+          return { label: 'يفتح في', value: item.opens || 'لم يُعلن عن الموعد بعد' };
+        }
+        if (status === 'not_announced') {
+          return { label: 'الموعد', value: 'لم يُعلن عن الموعد بعد' };
+        }
+        if (status === 'under_review') {
+          return { label: 'حالة التحقق', value: 'الموعد غير مؤكد — مراجعة مطلوبة' };
+        }
+        if (item.deadlineType === 'rolling') {
+          return { label: 'الموعد النهائي', value: 'التقديم مستمر — موعد نهائي غير محدد' };
+        }
+        return {
+          label: 'آخر موعد',
+          value: item.deadlineLabel || item.deadline || 'لم يُعلن عن الموعد بعد'
+        };
       }
 
       function statusBadgeInfo(status) {
-        if (status === 'urgent') return { cls: 'badge-urgent', label: 'عاجل' };
-        if (status === 'open') return { cls: 'badge-open', label: 'مفتوح الآن' };
-        if (status === 'soon') return { cls: 'badge-soon', label: 'يفتح قريباً' };
-        return { cls: 'badge-closed', label: 'أغلق مؤخراً' };
+        const labels = {
+          open: ['badge-open', 'مفتوح'],
+          upcoming: ['badge-soon', 'قريباً'],
+          closed: ['badge-closed', 'مغلق بالفعل'],
+          not_announced: ['badge-under-review', 'لم يُعلن عن الموعد بعد'],
+          under_review: ['badge-under-review', 'قيد المراجعة']
+        };
+        const [cls, label] = labels[status] || labels.under_review;
+        return { cls, label };
       }
 
       function updateCounts() {
@@ -875,11 +896,10 @@
         document.getElementById('cAll').textContent = ITEMS.length;
         document.getElementById('cFest').textContent = ITEMS.filter(i => i.type === 'festival').length;
         document.getElementById('cGrant').textContent = ITEMS.filter(i => i.type === 'grant').length;
-        document.getElementById('cUrgent').textContent = ITEMS.filter(i => i.status === 'urgent').length;
-        document.getElementById('cFree').textContent = ITEMS.filter(i => i.isFree).length;
+        document.getElementById('statOpen').textContent = ITEMS.filter(i => getOpportunityStatus(i) === 'open').length;
+        document.getElementById('cFree').textContent = ITEMS.filter(i => i.isFree && getOpportunityStatus(i) !== 'under_review').length;
         document.getElementById('statTotal').textContent = ITEMS.length;
-        document.getElementById('statFree').textContent = ITEMS.filter(i => i.isFree).length;
-        document.getElementById('statUrgent').textContent = ITEMS.filter(i => i.status === 'urgent').length;
+        document.getElementById('statFree').textContent = ITEMS.filter(i => i.isFree && getOpportunityStatus(i) !== 'under_review').length;
         const stSites = document.getElementById('statSites');
         if (stSites) stSites.textContent = ITEMS.length;
         const cH2 = document.getElementById('cH2');
@@ -893,17 +913,17 @@
         return ITEMS.filter(item => {
           if (state.tab === 'festival' && item.type !== 'festival') return false;
           if (state.tab === 'grant' && item.type !== 'grant') return false;
-          if (state.tab === 'urgent' && item.status !== 'urgent') return false;
-          if (state.tab === 'free' && !item.isFree) return false;
+          if (state.status !== 'all' && getOpportunityStatus(item) !== state.status) return false;
+          if (state.tab === 'free' && (!item.isFree || getOpportunityStatus(item) === 'under_review')) return false;
           if (state.tab === 'h2' && !isH2(item)) return false;
           if (state.stage !== 'all' && !getStages(item).includes(state.stage)) return false;
           if (state.tab === 'saved' && (!state.trackStatus[item.id] || state.trackStatus[item.id] === 'none')) return false;
           if (!q) return true;
           const hay = [
             item.title, item.location, item.categories, item.entryFee,
-            item.awardOrFunding, item.eligibility, item.requirements.join(' '),
-            item.email, item.deadlineLabel
-          ].join(' ').toLowerCase();
+            item.awardOrFunding, item.eligibility, (item.requirements || []).join(' '),
+            item.email, item.deadlineLabel, item.verificationNotes
+          ].filter(Boolean).join(' ').toLowerCase();
           return hay.includes(q);
         });
       }
@@ -919,7 +939,7 @@
         let html = `
           <div class="ig-panel">
             <div class="ig-note">
-              دليل المواقع الرسمية المباشرة لجميع المهرجانات والمنح والورش (${ITEMS.length} جهة). اضغط على رابط الموقع الرسمي أو رابط التقديم أو انسخ الإيميل مباشرةً.
+              روابط الجهات وصفحات التقديم المسجلة (${ITEMS.length} جهة). الرابط المسجل لا يعني أن المصدر أو دورة التقديم قد تم التحقق منهما.
             </div>
             <div class="ig-table-wrap">
               <table>
@@ -927,8 +947,8 @@
                   <tr>
                     <th style="width:40px;">#</th>
                     <th style="width:28%;">المهرجان / المنحة</th>
-                    <th>الموقع الرسمي</th>
-                    <th>صفحة التقديم</th>
+                    <th>موقع الجهة المسجل</th>
+                    <th>رابط الصفحة المسجل</th>
                     <th style="width:170px;">التواصل</th>
                   </tr>
                 </thead>
@@ -937,12 +957,13 @@
 
         rows.forEach((item, idx) => {
           const siteUrl = item.officialSite || item.url;
+          const statusDate = getStatusDateInfo(item);
           const siteLabel = siteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
           const subLabel = item.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
           html += `
             <tr>
               <td>${idx + 1}</td>
-              <td><strong>${escapeHtml(item.title)}</strong><div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(item.deadlineLabel)}</div></td>
+              <td><strong>${escapeHtml(item.title)}</strong><div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(statusDate.value)}</div></td>
               <td><a href="${escapeHtml(siteUrl)}" target="_blank" rel="noopener">${escapeHtml(siteLabel.length > 34 ? siteLabel.slice(0, 32) + '…' : siteLabel)}</a></td>
               <td><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(subLabel.length > 30 ? subLabel.slice(0, 28) + '…' : subLabel)}</a></td>
               <td>${item.email ? `<button type="button" class="btn btn-sm btn-copy-email" data-email="${escapeHtml(item.email)}">نسخ الإيميل</button>` : '<span style="color:var(--muted); font-size:0.78rem;">عبر الموقع</span>'}</td>
@@ -977,8 +998,9 @@
 
         let html = '<div class="cards-grid">';
         items.forEach(item => {
-          const b = statusBadgeInfo(item.status);
-          const cd = getCountdownText(item.deadline, item.status);
+          const status = getOpportunityStatus(item);
+          const b = statusBadgeInfo(status);
+          const statusDate = getStatusDateInfo(item);
           const userSt = state.trackStatus[item.id] || 'none';
           const isOpen = !!state.expanded[item.id];
           const typeLabel = item.type === 'festival' ? 'مهرجان' : 'منحة / صندوق';
@@ -986,42 +1008,43 @@
           const awardTitle = item.type === 'festival' ? 'الجوائز والمزايا' : 'قيمة الدعم / التمويل';
 
           html += `
-            <article class="card ${item.status}">
+            <article class="card ${status}">
               <div class="card-head">
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <span class="badge ${b.cls}">${b.label}</span>
                   <span class="badge ${typeCls}">${typeLabel}</span>
-                  ${item.isFree ? '<span class="badge badge-free">مجاني</span>' : ''}
+                  ${item.isFree && status !== 'under_review' ? '<span class="badge badge-free">مجاني</span>' : ''}
                   ${isH2(item) ? '<span class="badge badge-soon">خريطة N2</span>'.replace('N2', 'النصف 2') : ''}
                 </div>
-                <span style="font-size:0.76rem; color:var(--gold-bright); font-weight:600; white-space:nowrap;">${cd}</span>
+                <span style="font-size:0.76rem; color:var(--gold-bright); font-weight:600; white-space:nowrap;">${escapeHtml(statusDate.value)}</span>
               </div>
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
 
               <div class="finance-split">
                 <div class="fin-box fee ${item.isFree ? 'is-free' : ''}">
-                  <div class="fin-label">رسوم التقديم (تدفعها)</div>
+                  <div class="fin-label">${status === 'under_review' ? 'رسوم التقديم (غير متحققة)' : 'رسوم التقديم (تدفعها)'}</div>
                   <div class="fin-value">${escapeHtml(item.entryFee)}</div>
                 </div>
                 <div class="fin-box award">
-                  <div class="fin-label">${awardTitle}</div>
+                  <div class="fin-label">${awardTitle}${status === 'under_review' ? ' (غير متحقق)' : ''}</div>
                   <div class="fin-value">${escapeHtml(item.awardOrFunding)}</div>
                 </div>
               </div>
 
               <div class="card-meta">
-                <div class="meta-row"><span class="meta-label">آخر موعد:</span><span>${escapeHtml(item.deadlineLabel)}</span></div>
-                <div class="meta-row"><span class="meta-label">المكان:</span><span>${escapeHtml(item.location)}</span></div>
-                <div class="meta-row"><span class="meta-label">الفئات:</span><span>${escapeHtml(item.categories)}</span></div>
+                <div class="meta-row"><span class="meta-label">${escapeHtml(statusDate.label)}:</span><span>${escapeHtml(statusDate.value)}</span></div>
+                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'المكان (غير متحقق):' : 'المكان:'}</span><span>${escapeHtml(item.location)}</span></div>
+                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'الفئات (غير متحققة):' : 'الفئات:'}</span><span>${escapeHtml(item.categories)}</span></div>
                 <div class="meta-row"><span class="meta-label">المراحل:</span><span>${getStages(item).map(st => STAGE_LABELS[st] || st).join(' • ')}</span></div>
-                <div class="meta-row"><span class="meta-label">الأهلية:</span><span>${escapeHtml(item.eligibility)}</span></div>
+                <div class="meta-row"><span class="meta-label">${status === 'under_review' ? 'الأهلية (غير متحققة):' : 'الأهلية:'}</span><span>${escapeHtml(item.eligibility)}</span></div>
+                ${item.verificationNotes ? `<div class="meta-row"><span class="meta-label">ملاحظة التحقق:</span><span>${escapeHtml(item.verificationNotes)}</span></div>` : ''}
               </div>
 
               <div class="card-details ${isOpen ? 'open' : ''}">
                 <strong style="color:var(--gold-bright);">المتطلبات والتفاصيل الإضافية:</strong>
                 <ul>
-                  ${item.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+                  ${(item.requirements || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
                 </ul>
                 ${item.email ? `<p style="margin-top:8px;"><strong>إيميل التواصل:</strong> <span class="ltr">${escapeHtml(item.email)}</span></p>` : ''}
               </div>
@@ -1037,8 +1060,8 @@
                   </select>
                 </div>
                 <div class="actions-row">
-                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">رابط التقديم</a>
-                  ${item.officialSite ? `<a href="${escapeHtml(item.officialSite)}" target="_blank" rel="noopener" class="btn btn-sm">الموقع الرسمي</a>` : ''}
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${status === 'under_review' ? 'صفحة المصدر المسجلة' : 'رابط التقديم'}</a>
+                  ${item.officialSite ? `<a href="${escapeHtml(item.officialSite)}" target="_blank" rel="noopener" class="btn btn-sm">موقع الجهة</a>` : ''}
                   <button type="button" class="btn btn-sm btn-toggle" data-id="${item.id}">${isOpen ? 'إخفاء المتطلبات' : 'الشروط والمتطلبات'}</button>
                   ${item.email ? `<button type="button" class="btn btn-sm btn-copy-email" data-email="${escapeHtml(item.email)}">نسخ الإيميل</button>` : ''}
                 </div>
@@ -1085,6 +1108,15 @@
         render();
       });
 
+      document.getElementById('statusBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        document.querySelectorAll('#statusBar [data-status]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.status = btn.getAttribute('data-status');
+        render();
+      });
+
       // Wire Stage Filter Pills
       document.getElementById('stageBar').addEventListener('click', (e) => {
         const btn = e.target.closest('.stage-btn');
@@ -1113,10 +1145,10 @@
 
       // Copy WhatsApp Summary
       document.getElementById('btnCopyWA').addEventListener('click', () => {
-        const lines = ['أقرب مواعيد المهرجانات والمنح السينمائية 2027 (قسم الإخراج):', ''].concat(
-          ITEMS.filter(it => it.status === 'urgent' || it.status === 'open')
-            .sort((x, y) => x.deadline.localeCompare(y.deadline))
-            .map(it => '• ' + it.deadlineLabel + ': ' + it.title + ' — ' + it.url));
+        const lines = ['الفرص المفتوحة المؤكدة في دليل Cinema 2027:', ''].concat(
+          ITEMS.filter(it => getOpportunityStatus(it) === 'open')
+            .sort((x, y) => String(x.deadline || '').localeCompare(String(y.deadline || '')))
+            .map(it => '• ' + getStatusDateInfo(it).value + ': ' + it.title + ' — ' + it.url));
         copyText(lines.join('\n'), 'تم نسخ ملخص جاهز للصق في جروب الواتساب');
       });
 

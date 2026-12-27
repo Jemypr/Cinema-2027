@@ -1,51 +1,84 @@
-"""يقترح فرصاً جديدة وتعديلات مواعيد بقراءة الصفحات ثم تحليلها بـ Gemini. المراجعة البشرية قبل الدمج."""
-import datetime, html, json, os, re, urllib.request
+"""يقترح فرصاً جديدة وتعديلات عبر قراءة آمنة للصفحات ثم تحليلها بـ Gemini."""
+import datetime
+import html
+import json
+import os
+import re
 from urllib.parse import urljoin
 
+import safe_http
+
 MODEL = "gemini-flash-lite-latest"  # اسم متحرك يشير لأحدث Flash-Lite
+GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 LISTS = ["https://asianfilmfestivals.com/call-for-entries/"]  # صفحات تجمع الفرص المفتوحة
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FIELDS = ["id", "type", "title", "deadline", "deadlineLabel", "location", "entryFee",
           "awardOrFunding", "categories", "eligibility", "url"]
 
+
 def page(url, limit=6000):
     """نص الصفحة مع روابطها، أو فراغ لو تعذّر فتحها."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            t = r.read(2_000_000).decode("utf-8", "replace")
-    except Exception as e:
-        print("تعذّر فتح", url, e)
+        response = safe_http.fetch_public(
+            url, timeout=30, max_bytes=2_000_000, headers={"User-Agent": "Cinema-2027"}
+        )
+        t = response.body.decode("utf-8", "replace")
+    except safe_http.SafeHTTPError as e:
+        print("تعذّر فتح المصدر:", type(e).__name__, str(e))
         return ""
     t = re.sub(r"(?is)<(script|style|head|nav|footer).*?</\1>", " ", t)
-    t = re.sub(r'(?is)<a\s[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', lambda m: f"{m[2]} ({urljoin(url, m[1])}) ", t)
+
+    def replace_link(match):
+        return f"{match[2]} ({urljoin(response.url, match[1])}) "
+
+    t = re.sub(r'(?is)<a\s[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', replace_link, t)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     return re.sub(r"\s+", " ", t)[:limit]
 
-def ask(prompt):
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-        data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                         "generationConfig": {"responseMimeType": "application/json"}}).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+
+def ask(prompt, api_key=None):
+    api_key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is required to request an update")
     try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            parts = json.load(r)["candidates"][0]["content"]["parts"]
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"خطأ من Gemini {e.code}: {e.read().decode()[:600]}")
-    return json.loads("".join(p.get("text", "") for p in parts))
+        response = safe_http.fetch_public(
+            GEMINI_ENDPOINT,
+            timeout=300,
+            max_bytes=2_000_000,
+            method="POST",
+            body=json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json"},
+            }).encode(),
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            allow_redirects=False,
+        )
+        payload = json.loads(response.body)
+        parts = payload["candidates"][0]["content"]["parts"]
+    except safe_http.HTTPStatusError as e:
+        raise SystemExit(f"خطأ من Gemini HTTP {e.status}") from None
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as e:
+        raise SystemExit("استجابة Gemini غير صالحة") from e
+    try:
+        return json.loads("".join(p.get("text", "") for p in parts))
+    except (AttributeError, json.JSONDecodeError) as e:
+        raise SystemExit("محتوى Gemini ليس JSON صالحاً") from e
+
 
 def alive(url):
-    if not str(url).startswith("https://"):
-        return False
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        urllib.request.urlopen(req, timeout=30)
+        safe_http.fetch_public(
+            url, timeout=30, max_bytes=1024, headers={"User-Agent": "Cinema-2027"}
+        )
         return True
-    except urllib.error.HTTPError as e:
-        return e.code in (401, 403, 429)  # الموقع موجود لكنه يمنع البوتات
-    except Exception:
+    except safe_http.HTTPStatusError as e:
+        return e.status in (401, 403, 429)
+    except safe_http.SafeHTTPError:
         return False
+
 
 def future(d, today):
     try:
@@ -53,34 +86,82 @@ def future(d, today):
     except ValueError:
         return False
 
+
 def merge(items, reply, today, check=alive):
     by_id = {i["id"]: i for i in items}
     urls = {i["url"].rstrip("/") for i in items}
     log = []
     for c in reply.get("changes", []):
         it = by_id.get(c.get("id"))
-        if it and future(c.get("deadline"), today) and c["deadline"] != it["deadline"] and check(c.get("source")):
-            log.append(f"- تعديل **{it['title']}**: {it['deadline']} ← {c['deadline']} ([المصدر]({c['source']}))")
-            it.update(deadline=c["deadline"], deadlineLabel=str(c.get("deadlineLabel") or c["deadline"]), status="open")
-            it.pop("opens", None)
+        previous_deadline = it.get("deadline") if it else None
+        if (
+            it
+            and future(c.get("deadline"), today)
+            and c["deadline"] != previous_deadline
+            and check(c.get("source"))
+        ):
+            previous_label = previous_deadline or "غير مسجل"
+            log.append(
+                f"- موعد مقترح **{it['title']}**: {previous_label} ← {c['deadline']} "
+                f"(غير معتمد، يتطلب تحققاً بشرياً) ([المصدر]({c['source']}))"
+            )
+            it.update(
+                deadline=None,
+                deadlineLabel="الموعد غير مؤكد — مراجعة مطلوبة",
+                opens=None,
+                status="under_review",
+                deadlineType="unknown",
+                lastVerified=None,
+                verificationSource=None,
+                verificationNotes=f"اقترح Gemini موعداً {c['deadline']}؛ لم يُعتمد ويحتاج تحققاً بشرياً. المصدر المرشح: {c['source']}",
+            )
     for n in reply.get("new", []):
         if not all(isinstance(n.get(f), str) and n[f] for f in FIELDS):
             continue
-        if (not re.match(r"^[a-z0-9-]+$", n["id"]) or n["id"] in by_id or n["url"].rstrip("/") in urls
-                or n["type"] not in ("festival", "grant") or not future(n["deadline"], today) or not check(n["url"])):
+        if (
+            not re.match(r"^[a-z0-9-]+$", n["id"])
+            or n["id"] in by_id
+            or n["url"].rstrip("/") in urls
+            or n["type"] not in ("festival", "grant")
+            or not future(n["deadline"], today)
+            or not check(n["url"])
+        ):
             continue
         item = {f: n[f] for f in FIELDS}
-        item.update(status="open", isFree=n.get("isFree") is True, officialSite=n["url"], email="",
-                    stages=[x for x in n.get("stages", []) if x in ("dev", "prod", "post", "completed")] or ["completed"],
-                    requirements=["أضيفت آلياً — راجع الشروط على الموقع الرسمي."])
-        if n["deadline"][5:7] >= "06" and n["deadline"].startswith("2027"):
-            item["half"] = "h2"
+        item.update(
+            status="under_review",
+            deadline=None,
+            opens=None,
+            deadlineLabel="الموعد غير مؤكد — مراجعة مطلوبة",
+            deadlineType="unknown",
+            lastVerified=None,
+            verificationSource=None,
+            verificationNotes=(
+                f"اكتشاف آلي غير معتمد؛ الموعد المرشح {n['deadline']} "
+                "والمصدر يحتاج تحققاً بشرياً."
+            ),
+            isFree=n.get("isFree") is True,
+            officialSite="",
+            email="",
+            stages=[
+                x for x in n.get("stages", [])
+                if x in ("dev", "prod", "post", "completed")
+            ] or ["completed"],
+            requirements=["أضيفت آلياً — راجع الشروط على الموقع الرسمي."],
+        )
         items.append(item)
         by_id[item["id"]] = item
-        log.append(f"- جديد: **{item['title']}** — {item['deadline']} ([الرابط]({item['url']}))")
+        urls.add(item["url"].rstrip("/"))
+        log.append(
+            f"- مقترح جديد للمراجعة: **{item['title']}** — موعد مرشح {n['deadline']} "
+            f"(غير معتمد) ([الرابط]({item['url']}))"
+        )
     return log
 
+
 def main():
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise SystemExit("توقف التحديث: لم يتم إعداد GEMINI_API_KEY.")
     today = datetime.date.today()
     raw = open("data.js", encoding="utf-8").read()
     items = json.loads(raw[raw.index("window.ITEMS = ") + 15:].strip().rstrip(";"))
