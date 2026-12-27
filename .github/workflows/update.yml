@@ -1,0 +1,27 @@
+name: update-opportunities
+on:
+  schedule:
+    - cron: "0 6 * * 0"   # كل أحد 6 صباحاً بتوقيت UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          git diff --quiet data.js && exit 0
+          b=update-${{ github.run_id }}
+          git config user.name "update-bot"
+          git config user.email "update-bot@users.noreply.github.com"
+          git checkout -b "$b"
+          git commit -am "تحديث مقترح للفرص"
+          git push origin "$b"
+          gh pr create --base main --head "$b" --title "تحديث الفرص — راجع قبل الدمج" --body-file summary.md
+        env:
+          GH_TOKEN: ${{ github.token }}
